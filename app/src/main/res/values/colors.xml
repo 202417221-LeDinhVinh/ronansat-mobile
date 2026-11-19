@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper_bg">#FAF9F7</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_raised">#FFFFFF</color>
+    <color name="surface_inset">#FAF9F7</color>
+    <color name="ink">#1C1917</color>
+    <color name="ink_muted">#78716C</color>
+    <color name="border">#E7E3DD</color>
+    <color name="border_strong">#D8D2C8</color>
+    <color name="brand">#E0B354</color>
+    <color name="brand_strong">#C99B3F</color>
+    <color name="brand_tint">#FAF1DE</color>
+    <color name="on_brand">#1C1917</color>
+    <color name="info">#2F6FEB</color>
+    <color name="danger">#E0592F</color>
+    <color name="success">#1F9D6B</color>
+    <color name="scrim">#731C1917</color>
+    <color name="pastel_sky">#DCEBFA</color>
+    <color name="pastel_mint">#DDF3E6</color>
+    <color name="pastel_lavender">#E9E2F8</color>
+    <color name="pastel_peach">#FCE4D6</color>
+    <color name="pastel_butter">#FBF0C9</color>
+    <color name="pastel_rose">#F9DDE5</color>
+    <color name="bg_inverse">#1C1917</color>
+    <color name="inverse_text">#ECE7E1</color>
+</resources>

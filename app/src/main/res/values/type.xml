@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextAppearance.RonanSat.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+        <item name="fontFamily">@font/bricolage_grotesque</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textFontWeight">800</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.RonanSat.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+        <item name="fontFamily">@font/bricolage_grotesque</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textFontWeight">700</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.RonanSat.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/dm_sans</item>
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.RonanSat.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/dm_sans</item>
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.RonanSat.BodyMuted" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/dm_sans</item>
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/ink_muted</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.RonanSat.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/dm_sans</item>
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.RonanSat.Caption" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/dm_sans</item>
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink_muted</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.RonanSat.Stat" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+        <item name="fontFamily">@font/bricolage_grotesque</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textFontWeight">800</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.RonanSat.Reading" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">serif</item>
+        <item name="fontFamily">serif</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:lineSpacingMultiplier">1.5</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+</resources>

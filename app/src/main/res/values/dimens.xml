@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="radius">10dp</dimen>
+    <dimen name="radius_sm">7dp</dimen>
+    <dimen name="radius_lg">14dp</dimen>
+    <dimen name="hairline">1dp</dimen>
+    <dimen name="space_1">4dp</dimen>
+    <dimen name="space_2">8dp</dimen>
+    <dimen name="space_3">12dp</dimen>
+    <dimen name="space_4">16dp</dimen>
+    <dimen name="space_5">20dp</dimen>
+    <dimen name="space_6">24dp</dimen>
+    <dimen name="space_7">32dp</dimen>
+    <dimen name="space_8">40dp</dimen>
+    <dimen name="page_gutter">16dp</dimen>
+    <dimen name="control_height">40dp</dimen>
+    <dimen name="control_height_compact">32dp</dimen>
+    <dimen name="app_bar_height">56dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="touch_target">48dp</dimen>
+</resources>

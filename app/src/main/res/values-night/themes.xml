@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RonanSat" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand</item>
+        <item name="colorOnPrimary">@color/on_brand</item>
+        <item name="colorPrimaryContainer">@color/brand_tint</item>
+        <item name="colorOnPrimaryContainer">@color/ink</item>
+        <item name="colorSecondary">@color/ink</item>
+        <item name="colorOnSecondary">@color/surface</item>
+        <item name="colorSecondaryContainer">@color/surface_inset</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
+        <item name="colorTertiary">@color/info</item>
+        <item name="colorOnTertiary">@color/surface</item>
+        <item name="colorError">@color/danger</item>
+        <item name="colorOnError">@color/surface</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceVariant">@color/surface_inset</item>
+        <item name="colorOnSurfaceVariant">@color/ink_muted</item>
+        <item name="colorOutline">@color/border_strong</item>
+        <item name="colorOutlineVariant">@color/border</item>
+        <item name="android:colorBackground">@color/paper_bg</item>
+        <item name="colorOnBackground">@color/ink</item>
+        <item name="android:statusBarColor">@color/paper_bg</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="fontFamily">@font/dm_sans</item>
+        <item name="android:fontFamily">@font/dm_sans</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.RonanSat.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.RonanSat.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.RonanSat.Large</item>
+        <item name="materialButtonStyle">@style/Widget.RonanSat.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.RonanSat.Card</item>
+        <item name="textInputStyle">@style/Widget.RonanSat.TextInput</item>
+    </style>
+
+    <style name="Theme.RonanSat.Splash" parent="Theme.RonanSat">
+        <item name="android:windowBackground">@color/paper_bg</item>
+    </style>
+
+    <style name="ThemeOverlay.RonanSat.Dialog" parent="ThemeOverlay.Material3.Dialog">
+        <item name="colorSurface">@color/surface_raised</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.RonanSat.Large</item>
+        <item name="colorPrimary">@color/brand_strong</item>
+    </style>
+</resources>

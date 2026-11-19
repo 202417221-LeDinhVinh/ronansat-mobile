@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.RonanSat.Button" parent="Widget.Material3.Button">
+        <item name="android:layout_height">@dimen/control_height</item>
+        <item name="android:textAppearance">@style/TextAppearance.RonanSat.Label</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:backgroundTint">@color/brand</item>
+        <item name="android:textColor">@color/on_brand</item>
+        <item name="cornerRadius">@dimen/radius</item>
+        <item name="elevation">0dp</item>
+        <item name="rippleColor">@color/brand_strong</item>
+    </style>
+
+    <style name="Widget.RonanSat.Button.Secondary" parent="Widget.RonanSat.Button">
+        <item name="android:backgroundTint">@color/surface</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="strokeColor">@color/border_strong</item>
+        <item name="strokeWidth">@dimen/hairline</item>
+    </style>
+
+    <style name="Widget.RonanSat.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textAppearance">@style/TextAppearance.RonanSat.BodyMuted</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <style name="Widget.RonanSat.Button.Danger" parent="Widget.RonanSat.Button.Secondary">
+        <item name="android:textColor">@color/danger</item>
+    </style>
+
+    <style name="Widget.RonanSat.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">@dimen/hairline</item>
+        <item name="cardCornerRadius">@dimen/radius</item>
+        <item name="cardElevation">0dp</item>
+        <item name="contentPadding">@dimen/space_4</item>
+    </style>
+
+    <style name="Widget.RonanSat.Card.Muted" parent="Widget.RonanSat.Card">
+        <item name="cardBackgroundColor">@color/surface_inset</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="Widget.RonanSat.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/border_strong</item>
+        <item name="boxStrokeWidth">@dimen/hairline</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius</item>
+        <item name="hintTextColor">@color/ink_muted</item>
+    </style>
+
+    <style name="Widget.RonanSat.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/surface</item>
+        <item name="chipStrokeColor">@color/border</item>
+        <item name="chipStrokeWidth">@dimen/hairline</item>
+        <item name="android:textColor">@color/ink_muted</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.RonanSat.Small</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+</resources>

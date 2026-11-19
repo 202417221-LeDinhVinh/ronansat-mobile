@@ -9,8 +9,9 @@ Your work will be reviewed line by line and rebuilt by an independent reviewer. 
 - Android SDK: `C:\Users\MHC\android-toolchain\sdk` (ANDROID_HOME set; `local.properties` has `sdk.dir`).
   Installed: platforms;android-35, build-tools;35.0.0, ndk;27.0.12077973, cmake;3.22.1.
 - Gradle distribution for bootstrapping the wrapper: `C:\Users\MHC\android-toolchain\gradle-8.11.1\bin\gradle.bat`.
-- Build and test: `.\gradlew.bat assembleDebug testDebugUnitTest --console=plain` from the project root.
-  Gradle runs can take several minutes; wait for them to finish.
+- Build and test: `.\gradlew.bat assembleDebug testDebugUnitTest --no-daemon --console=plain` from the project root.
+  **Always pass `--no-daemon`** to every Gradle/gradlew call (a background daemon keeps your shell
+  tool's output pipe open and your command will hang forever). Builds can take several minutes; wait.
 - No emulator/device is available. Use JVM unit tests (JUnit4, Robolectric 4.14.x, kotlinx-coroutines-test,
   androidx.arch.core:core-testing, MockWebServer) for verification.
 

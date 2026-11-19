@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<font-family xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <font android:fontStyle="normal" android:fontWeight="600" android:font="@font/bricolage_grotesque_600" app:fontStyle="normal" app:fontWeight="600" app:font="@font/bricolage_grotesque_600" />
+    <font android:fontStyle="normal" android:fontWeight="700" android:font="@font/bricolage_grotesque_700" app:fontStyle="normal" app:fontWeight="700" app:font="@font/bricolage_grotesque_700" />
+    <font android:fontStyle="normal" android:fontWeight="800" android:font="@font/bricolage_grotesque_800" app:fontStyle="normal" app:fontWeight="800" app:font="@font/bricolage_grotesque_800" />
+</font-family>
