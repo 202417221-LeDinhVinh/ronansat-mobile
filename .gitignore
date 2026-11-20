@@ -9,3 +9,5 @@
 .externalNativeBuild/
 .cxx/
 /opencode-logs/
+
+.kotlin/
