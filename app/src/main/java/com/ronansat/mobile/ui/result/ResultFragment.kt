@@ -1,4 +1,4 @@
-package com.ronansat.mobile.ui.result
+﻿package com.ronansat.mobile.ui.result
 
 import android.content.Intent
 import android.os.Bundle
@@ -82,7 +82,7 @@ class ResultFragment : LifecycleLoggingFragment() {
             val correct = q.isCorrect(attempt.answers[q.id])
             val row = LayoutInflater.from(requireContext()).inflate(R.layout.item_review_row, b.reviewList, false)
             row.findViewById<TextView>(R.id.reviewPrompt).text = q.prompt
-            row.findViewById<TextView>(R.id.reviewStatus).text = if (correct) "✓" else "✗"
+            row.findViewById<TextView>(R.id.reviewStatus).text = if (correct) "\u2713" else "\u2717"
             b.reviewList.addView(row)
         }
 

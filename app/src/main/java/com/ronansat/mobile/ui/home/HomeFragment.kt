@@ -40,7 +40,6 @@ class HomeFragment : LifecycleLoggingFragment() {
         val container = app.container
         val questions = container.questions
         val session = container.session
-        val name = session.displayName ?: getString(R.string.home_greeting_default, "student").let { "" } ?: "Student"
         val displayName = session.displayName ?: "Student"
 
         val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)

@@ -18,6 +18,7 @@ import com.ronansat.mobile.domain.model.Question
 import com.ronansat.mobile.domain.model.Section
 import com.ronansat.mobile.domain.scoring.ScoreCalculator
 import com.ronansat.mobile.ui.common.LifecycleLoggingFragment
+import com.ronansat.mobile.util.formatAsTimer
 import java.util.concurrent.TimeUnit
 
 /**
@@ -73,8 +74,18 @@ class TestFragment : LifecycleLoggingFragment() {
         val args = TestFragmentArgs.fromBundle(requireArguments())
 
         if (args.timed && timer == null) {
-            timer = TestTimer(PracticeFilter.timeLimitSeconds(questions)) { finishTest() }
+            timer = TestTimer(
+                PracticeFilter.timeLimitSeconds(questions),
+                onTick = { remaining ->
+                    binding?.timerText?.text = remaining.toLong().formatAsTimer()
+                    binding?.timerText?.setTextColor(
+                        resources.getColor(if (remaining < 60) R.color.danger else R.color.ink, null)
+                    )
+                },
+                onFinish = { finishTest() },
+            )
             viewLifecycleOwner.lifecycle.addObserver(timer!!)
+            binding?.timerText?.text = timer?.remainingSeconds?.toLong()?.formatAsTimer()
         }
 
         b.buttonBack.setOnClickListener { navigate(-1) }
@@ -129,15 +140,33 @@ class TestFragment : LifecycleLoggingFragment() {
 
         if (isMc) {
             q.choices?.forEachIndexed { index, choice ->
-                val rb = RadioButton(requireContext())
-                rb.id = View.generateViewId()
-                rb.text = "${choice.label}. ${choice.text}"
-                rb.tag = choice.label
-                rb.isChecked = answers[q.id] == choice.label
-                rb.setOnCheckedChangeListener { _, isChecked ->
-                    if (isChecked) answers[q.id] = choice.label
+                val card = layoutInflater.inflate(R.layout.item_choice, b.choicesGroup, false) as com.google.android.material.card.MaterialCardView
+                val badge = card.findViewById<android.widget.TextView>(R.id.choiceBadge)
+                val choiceText = card.findViewById<android.widget.TextView>(R.id.choiceText)
+                val radio = card.findViewById<android.widget.RadioButton>(R.id.choiceRadio)
+                badge.text = choice.label
+                choiceText.text = choice.text
+                radio.tag = choice.label
+                val selected = answers[q.id] == choice.label
+                radio.isChecked = selected
+                card.isChecked = selected
+                radio.setOnCheckedChangeListener { _, isChecked ->
+                    if (isChecked) {
+                        answers[q.id] = choice.label
+                        for (i in 0 until b.choicesGroup.childCount) {
+                            val otherCard = b.choicesGroup.getChildAt(i) as? com.google.android.material.card.MaterialCardView
+                            val otherRadio = otherCard?.findViewById<android.widget.RadioButton>(R.id.choiceRadio)
+                            if (otherRadio !== radio) {
+                                otherRadio?.isChecked = false
+                                otherCard?.isChecked = false
+                            } else {
+                                otherCard?.isChecked = true
+                            }
+                        }
+                    }
                 }
-                b.choicesGroup.addView(rb)
+                card.setOnClickListener { radio.isChecked = true }
+                b.choicesGroup.addView(card)
             }
         } else {
             b.responseInput.setText(answers[q.id].orEmpty())
@@ -172,6 +201,49 @@ class TestFragment : LifecycleLoggingFragment() {
 
     private fun showNavigator() {
         val sheet = com.google.android.material.bottomsheet.BottomSheetDialog(requireContext())
+        val container = android.widget.LinearLayout(requireContext()).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(pagePadding(), pagePadding(), pagePadding(), pagePadding())
+        }
+        val title = android.widget.TextView(requireContext()).apply {
+            text = getString(R.string.test_navigator_title)
+            setTextAppearance(R.style.TextAppearance_RonanSat_Title)
+        }
+        container.addView(title)
+
+        val legend = android.widget.LinearLayout(requireContext()).apply {
+            orientation = android.widget.LinearLayout.HORIZONTAL
+            setPadding(0, pagePadding() / 2, 0, pagePadding() / 2)
+        }
+        fun legendItem(colorRes: Int, label: String, dot: Boolean = false) {
+            val row = android.widget.LinearLayout(requireContext()).apply {
+                orientation = android.widget.LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER_VERTICAL
+                setPadding(0, 0, pagePadding(), 0)
+            }
+            val swatch = android.view.View(requireContext()).apply {
+                layoutParams = android.widget.LinearLayout.LayoutParams(pagePadding(), pagePadding())
+                if (dot) {
+                    setBackgroundResource(R.drawable.bg_dot_flag)
+                } else {
+                    setBackgroundColor(requireContext().getColor(colorRes))
+                }
+            }
+            val lbl = android.widget.TextView(requireContext()).apply {
+                text = label
+                setPadding(pagePadding() / 2, 0, 0, 0)
+                setTextAppearance(R.style.TextAppearance_RonanSat_Caption)
+            }
+            row.addView(swatch)
+            row.addView(lbl)
+            legend.addView(row)
+        }
+        legendItem(R.color.brand, getString(R.string.test_navigator_current))
+        legendItem(R.color.brand_tint, getString(R.string.test_navigator_answered))
+        legendItem(R.color.surface, getString(R.string.test_navigator_unanswered))
+        legendItem(R.color.brand_strong, getString(R.string.test_navigator_flagged), dot = true)
+        container.addView(legend)
+
         val recycler = androidx.recyclerview.widget.RecyclerView(requireContext())
         recycler.layoutManager = androidx.recyclerview.widget.GridLayoutManager(requireContext(), 5)
         recycler.adapter = NavigatorAdapter(questions, currentIndex, answers, flags) { index ->
@@ -179,9 +251,12 @@ class TestFragment : LifecycleLoggingFragment() {
             render()
             sheet.dismiss()
         }
-        sheet.setContentView(recycler)
+        container.addView(recycler)
+        sheet.setContentView(container)
         sheet.show()
     }
+
+    private fun pagePadding(): Int = resources.getDimensionPixelSize(R.dimen.space_3)
 
     private fun confirmLeave() {
         MaterialAlertDialogBuilder(requireContext())
@@ -244,28 +319,33 @@ class TestFragment : LifecycleLoggingFragment() {
         private val flags: Set<String>,
         private val onSelect: (Int) -> Unit,
     ) : androidx.recyclerview.widget.RecyclerView.Adapter<NavigatorAdapter.Holder>() {
-        class Holder(val button: android.widget.Button) : androidx.recyclerview.widget.RecyclerView.ViewHolder(button)
+        class Holder(val view: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(view)
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
-            val btn = android.widget.Button(parent.context)
-            btn.layoutParams = ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-            )
-            return Holder(btn)
+            val v = LayoutInflater.from(parent.context).inflate(R.layout.item_navigator_cell, parent, false)
+            return Holder(v)
         }
 
         override fun getItemCount(): Int = questions.size
 
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val q = questions[position]
-            holder.button.text = (position + 1).toString()
-            holder.button.setOnClickListener { onSelect(position) }
+            val number = holder.view.findViewById<android.widget.TextView>(R.id.cellNumber)
+            val card = holder.view.findViewById<com.google.android.material.card.MaterialCardView>(R.id.cellCard)
+            val dot = holder.view.findViewById<View>(R.id.flagDot)
+            number.text = (position + 1).toString()
             if (position == current) {
-                holder.button.setBackgroundColor(android.graphics.Color.parseColor("#E0B354"))
+                card.setCardBackgroundColor(holder.view.context.getColor(R.color.brand))
+                number.setTextColor(holder.view.context.getColor(R.color.ink))
             } else if (answers[q.id]?.isNotBlank() == true) {
-                holder.button.setBackgroundColor(android.graphics.Color.parseColor("#FAF1DE"))
+                card.setCardBackgroundColor(holder.view.context.getColor(R.color.brand_tint))
+                number.setTextColor(holder.view.context.getColor(R.color.ink))
+            } else {
+                card.setCardBackgroundColor(holder.view.context.getColor(R.color.surface))
+                number.setTextColor(holder.view.context.getColor(R.color.ink))
             }
+            dot.visibility = if (flags.contains(q.id)) View.VISIBLE else View.GONE
+            holder.view.setOnClickListener { onSelect(position) }
         }
     }
 

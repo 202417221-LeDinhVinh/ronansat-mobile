@@ -93,4 +93,7 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.androidx.room.testing)
     androidTestImplementation(libs.okhttp.mockwebserver)
+    debugImplementation(libs.androidx.fragment.testing.manifest)
+    testImplementation(libs.androidx.fragment.testing)
+    testImplementation(libs.androidx.navigation.testing)
 }

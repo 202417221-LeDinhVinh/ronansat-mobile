@@ -18,4 +18,5 @@
     <dimen name="app_bar_height">56dp</dimen>
     <dimen name="icon_size">24dp</dimen>
     <dimen name="touch_target">48dp</dimen>
+    <dimen name="about_photo_height">160dp</dimen>
 </resources>

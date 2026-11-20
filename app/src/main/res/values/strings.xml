@@ -179,4 +179,9 @@
     <string name="common_retry">Retry</string>
     <string name="common_share_chooser">Share</string>
     <string name="snackbar_offline">You are offline. Showing saved data.</string>
+    <string name="test_navigator_title">Questions</string>
+    <string name="test_navigator_current">Current</string>
+    <string name="test_navigator_answered">Answered</string>
+    <string name="test_navigator_unanswered">Unanswered</string>
+    <string name="test_navigator_flagged">Flagged</string>
 </resources>

@@ -29,7 +29,7 @@
                 android:text="@string/settings_dark_mode"
                 android:textAppearance="@style/TextAppearance.RonanSat.Body" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/darkModeSwitch"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

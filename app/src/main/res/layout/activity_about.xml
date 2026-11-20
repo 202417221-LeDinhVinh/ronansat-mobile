@@ -58,7 +58,7 @@
             <ImageView
                 android:id="@+id/aboutPhoto"
                 android:layout_width="match_parent"
-                android:layout_height="160dp"
+                android:layout_height="@dimen/about_photo_height"
                 android:layout_marginTop="@dimen/space_4"
                 android:contentDescription="@string/about_pick_photo"
                 android:scaleType="centerCrop"
