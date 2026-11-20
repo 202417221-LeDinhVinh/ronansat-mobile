@@ -24,4 +24,6 @@
     <color name="pastel_rose">#F9DDE5</color>
     <color name="bg_inverse">#1C1917</color>
     <color name="inverse_text">#ECE7E1</color>
+    <color name="transparent">#00000000</color>
+    <color name="stat_tile_bg">#F3F0EA</color>
 </resources>

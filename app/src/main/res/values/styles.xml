@@ -22,10 +22,42 @@
         <item name="android:textAppearance">@style/TextAppearance.RonanSat.BodyMuted</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:textColor">@color/ink_muted</item>
+        <item name="android:backgroundTint">@color/transparent</item>
+        <item name="backgroundTint">@color/transparent</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="elevation">0dp</item>
+        <item name="rippleColor">@color/brand_tint</item>
     </style>
 
     <style name="Widget.RonanSat.Button.Danger" parent="Widget.RonanSat.Button.Secondary">
         <item name="android:textColor">@color/danger</item>
+    </style>
+
+    <style name="Widget.RonanSat.ToggleButton" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_toggle</item>
+        <item name="android:layout_height">@dimen/control_height</item>
+        <item name="android:minHeight">@dimen/control_height</item>
+        <item name="android:paddingStart">@dimen/space_3</item>
+        <item name="android:paddingEnd">@dimen/space_3</item>
+        <item name="android:textAppearance">@style/TextAppearance.RonanSat.Label</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/toggle_text_color</item>
+        <item name="android:textOn">@string/toggle_timed</item>
+        <item name="android:textOff">@string/toggle_untimed</item>
+    </style>
+
+    <style name="Widget.RonanSat.RadioButton" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:buttonTint">@color/control_button_tint</item>
+        <item name="buttonTint">@color/control_button_tint</item>
+        <item name="android:textAppearance">@style/TextAppearance.RonanSat.Body</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="Widget.RonanSat.CheckBox" parent="Widget.AppCompat.CompoundButton.CheckBox">
+        <item name="android:buttonTint">@color/control_button_tint</item>
+        <item name="buttonTint">@color/control_button_tint</item>
+        <item name="android:textAppearance">@style/TextAppearance.RonanSat.Body</item>
+        <item name="android:textColor">@color/ink</item>
     </style>
 
     <style name="Widget.RonanSat.Card" parent="Widget.Material3.CardView.Elevated">

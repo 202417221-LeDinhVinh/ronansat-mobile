@@ -70,6 +70,8 @@
     <string name="practice_question_count">Question count</string>
     <string name="practice_count_value">%1$d questions</string>
     <string name="practice_timed">Timed</string>
+    <string name="toggle_timed">Timed</string>
+    <string name="toggle_untimed">Untimed</string>
     <string name="practice_time_limit">Time limit: %1$s</string>
     <string name="practice_unlimited">No time limit</string>
     <string name="practice_matches">%1$d questions match</string>
@@ -110,6 +112,8 @@
     <string name="result_practice_again">Practice again</string>
     <string name="result_review_mistakes">Review mistakes</string>
     <string name="result_share_score">Share score</string>
+    <string name="result_label_correct">Correct</string>
+    <string name="result_label_wrong">Incorrect</string>
     <string name="result_missing">Attempt not found.</string>
 
     <!-- History -->
@@ -220,6 +224,7 @@
     <string name="native_lab_row_std_dev">Standard deviation</string>
     <string name="native_lab_row_scale">Scaled section</string>
     <string name="native_lab_unavailable">The native library is unavailable here. Showing the Kotlin reference only.</string>
+    <string name="native_lab_c_unavailable">C: not loaded in this environment</string>
     <string name="native_lab_na">N/A</string>
     <string name="native_lab_nanos">%1$d ns</string>
     <string name="native_lab_iterations">%1$d iterations</string>

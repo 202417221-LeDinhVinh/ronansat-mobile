@@ -45,6 +45,9 @@ class NativeLabFragment : LifecycleLoggingFragment() {
         b.helloText.text = if (NativeScore.isAvailable) NativeScore.helloFromC() else NativeScore.helloFromKotlin()
         b.nativeNote.text = getString(if (NativeScore.isAvailable) R.string.native_lab_note else R.string.native_lab_unavailable)
         b.iterationsLabel.text = getString(R.string.native_lab_iterations, ITERATIONS)
+        if (!NativeScore.isAvailable) {
+            renderTable(b.benchmarkTable, computeRows(emptyList()))
+        }
         b.runBenchmarkButton.setOnClickListener { refresh() }
         refresh()
     }
@@ -64,25 +67,28 @@ class NativeLabFragment : LifecycleLoggingFragment() {
 
     private fun computeRows(attempts: List<AttemptEntity>): List<Row> {
         val available = NativeScore.isAvailable
+        val cUnavailable = getString(R.string.native_lab_c_unavailable)
         val scores = attempts.map { it.total }
         val values = if (scores.isEmpty()) intArrayOf(0) else scores.toIntArray()
+
+        fun cStat(value: Double): String = if (available) format(value) else cUnavailable
 
         val statsC = if (available) NativeScore.meanAndStdDev(values) else doubleArrayOf(Double.NaN, Double.NaN)
         val statsK = NativeScore.meanAndStdDevKotlin(values)
         val statsTimeC = if (available) timeNanos { NativeScore.meanAndStdDev(values) } else 0L
-        val statsTimeK = timeNanos { NativeScore.meanAndStdDevKotlin(values) }
+        val statsTimeK = if (available) timeNanos { NativeScore.meanAndStdDevKotlin(values) } else 0L
 
         val rows = mutableListOf<Row>()
-        rows += Row(getString(R.string.native_lab_row_mean), format(statsC[0]), format(statsK[0]), statsTimeC, statsTimeK)
-        rows += Row(getString(R.string.native_lab_row_std_dev), format(statsC[1]), format(statsK[1]), statsTimeC, statsTimeK)
+        rows += Row(getString(R.string.native_lab_row_mean), cStat(statsC[0]), format(statsK[0]), statsTimeC, statsTimeK)
+        rows += Row(getString(R.string.native_lab_row_std_dev), cStat(statsC[1]), format(statsK[1]), statsTimeC, statsTimeK)
 
         attempts.forEachIndexed { index, attempt ->
             val correct = attempt.correctCount
             val total = attempt.totalCount
-            val cScore = if (available) NativeScore.scaleSection(correct, total).toString() else getString(R.string.native_lab_na)
+            val cScore = if (available) NativeScore.scaleSection(correct, total).toString() else cUnavailable
             val kScore = NativeScore.scaleSectionKotlin(correct, total).toString()
             val cTime = if (available) timeNanos { NativeScore.scaleSection(correct, total) } else 0L
-            val kTime = timeNanos { NativeScore.scaleSectionKotlin(correct, total) }
+            val kTime = if (available) timeNanos { NativeScore.scaleSectionKotlin(correct, total) } else 0L
             rows += Row(getString(R.string.native_lab_attempt, index + 1), cScore, kScore, cTime, kTime)
         }
         return rows
@@ -90,39 +96,36 @@ class NativeLabFragment : LifecycleLoggingFragment() {
 
     private fun renderTable(table: TableLayout, rows: List<Row>) {
         table.removeAllViews()
-        addRow(
-            table,
-            listOf(
-                getString(R.string.native_lab_col_metric),
-                getString(R.string.native_lab_col_c),
-                getString(R.string.native_lab_col_kotlin),
-                getString(R.string.native_lab_col_time_c),
-                getString(R.string.native_lab_col_time_kotlin),
-            ),
-            header = true,
+        val available = NativeScore.isAvailable
+        val headers = mutableListOf(
+            getString(R.string.native_lab_col_metric),
+            getString(R.string.native_lab_col_c),
+            getString(R.string.native_lab_col_kotlin),
         )
+        if (available) {
+            headers += getString(R.string.native_lab_col_time_c)
+            headers += getString(R.string.native_lab_col_time_kotlin)
+        }
+        addRow(table, headers, header = true)
         rows.forEach { row ->
-            addRow(
-                table,
-                listOf(
-                    row.label,
-                    row.c,
-                    row.kotlin,
-                    timing(row.cTime),
-                    timing(row.kTime),
-                ),
-            )
+            val cells = mutableListOf(row.label, row.c, row.kotlin)
+            if (available) {
+                cells += timing(row.cTime)
+                cells += timing(row.kTime)
+            }
+            addRow(table, cells)
         }
     }
 
     private fun addRow(table: TableLayout, cells: List<String>, header: Boolean = false) {
         val row = TableRow(requireContext())
         val padding = resources.getDimensionPixelSize(R.dimen.space_2)
-        cells.forEach { text ->
+        cells.forEachIndexed { index, text ->
             val cell = TextView(requireContext())
             cell.text = text
             cell.setTextAppearance(if (header) R.style.TextAppearance_RonanSat_Caption else R.style.TextAppearance_RonanSat_BodyMuted)
             cell.setPadding(padding, padding, padding, padding)
+            if (index == 1) cell.maxWidth = resources.getDimensionPixelSize(R.dimen.native_col_c_width)
             if (header) cell.setBackgroundColor(requireContext().getColor(R.color.surface_inset))
             row.addView(cell)
         }

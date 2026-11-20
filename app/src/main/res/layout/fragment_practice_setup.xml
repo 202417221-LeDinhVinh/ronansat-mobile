@@ -48,18 +48,22 @@
 
                 <RadioButton
                     android:id="@+id/radioBoth"
+                    style="@style/Widget.RonanSat.RadioButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:checked="true"
                     android:text="@string/section_both" />
 
                 <RadioButton
                     android:id="@+id/radioRw"
+                    style="@style/Widget.RonanSat.RadioButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/section_reading_writing" />
 
                 <RadioButton
                     android:id="@+id/radioMath"
+                    style="@style/Widget.RonanSat.RadioButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/section_math" />
@@ -153,10 +157,8 @@
 
                 <ToggleButton
                     android:id="@+id/timedToggle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textOff="@string/practice_unlimited"
-                    android:textOn="@string/practice_timed" />
+                    style="@style/Widget.RonanSat.ToggleButton"
+                    android:layout_width="wrap_content" />
 
                 <TextView
                     android:id="@+id/timeLimitLabel"

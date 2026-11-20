@@ -45,13 +45,19 @@ class ResultViewModel(
             val accuracy = if (report.totalCount == 0) 0 else (report.correctCount * 100 / report.totalCount)
             items += ResultListItem.ScoreHeader(report.total, report.rwScaled, report.mathScaled, accuracy)
             items += ResultListItem.DomainTable(report.domainScores, accuracy)
-            items += ResultListItem.SectionHeader("Reading and Writing")
-            questions.filter { it.section == com.ronansat.mobile.domain.model.Section.READING_WRITING }.forEach { q ->
-                items += ResultListItem.QuestionReview(q, answers[q.id], q.isCorrect(answers[q.id]))
+            val rwQuestions = questions.filter { it.section == com.ronansat.mobile.domain.model.Section.READING_WRITING }
+            if (rwQuestions.isNotEmpty()) {
+                items += ResultListItem.SectionHeader("Reading and Writing")
+                rwQuestions.forEach { q ->
+                    items += ResultListItem.QuestionReview(q, answers[q.id], q.isCorrect(answers[q.id]))
+                }
             }
-            items += ResultListItem.SectionHeader("Math")
-            questions.filter { it.section == com.ronansat.mobile.domain.model.Section.MATH }.forEach { q ->
-                items += ResultListItem.QuestionReview(q, answers[q.id], q.isCorrect(answers[q.id]))
+            val mathQuestions = questions.filter { it.section == com.ronansat.mobile.domain.model.Section.MATH }
+            if (mathQuestions.isNotEmpty()) {
+                items += ResultListItem.SectionHeader("Math")
+                mathQuestions.forEach { q ->
+                    items += ResultListItem.QuestionReview(q, answers[q.id], q.isCorrect(answers[q.id]))
+                }
             }
             items += ResultListItem.Footer
             return items

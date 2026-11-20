@@ -69,7 +69,12 @@ class ResultAdapter(
             is Holder.Question -> {
                 val review = item as ResultListItem.QuestionReview
                 val context = holder.binding.root.context
-                holder.binding.reviewStatus.text = if (review.correct) "✓" else "✗"
+                holder.binding.reviewStatus.setImageResource(
+                    if (review.correct) R.drawable.ic_review_correct else R.drawable.ic_review_wrong
+                )
+                holder.binding.reviewStatus.contentDescription = context.getString(
+                    if (review.correct) R.string.result_label_correct else R.string.result_label_wrong
+                )
                 holder.binding.reviewPrompt.text = review.question.prompt
                 holder.binding.reviewAnswer.text = context.getString(
                     R.string.result_review_answer,

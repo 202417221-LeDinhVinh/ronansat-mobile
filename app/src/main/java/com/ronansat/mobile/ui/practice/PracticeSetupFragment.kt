@@ -129,7 +129,7 @@ class PracticeSetupFragment : LifecycleLoggingFragment() {
             selectedSection == null || d.section == selectedSection
         }
         domains.forEach { domain ->
-            val cb = CheckBox(requireContext())
+            val cb = CheckBox(requireContext(), null, android.R.attr.checkboxStyle)
             cb.text = getString(domain.labelRes)
             cb.isChecked = selectedDomains.contains(domain)
             cb.setOnCheckedChangeListener { _, isChecked ->
@@ -158,8 +158,6 @@ class PracticeSetupFragment : LifecycleLoggingFragment() {
         } else {
             getString(R.string.practice_unlimited)
         }
-        b.timedToggle.text = if (timed) getString(R.string.practice_timed) else getString(R.string.practice_unlimited)
-
         b.buttonStart.isEnabled = filtered.isNotEmpty()
     }
 
