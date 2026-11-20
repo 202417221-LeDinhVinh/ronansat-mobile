@@ -53,11 +53,70 @@
     </style>
 
     <style name="Widget.RonanSat.Chip" parent="Widget.Material3.Chip.Filter">
-        <item name="chipBackgroundColor">@color/surface</item>
-        <item name="chipStrokeColor">@color/border</item>
+        <item name="chipBackgroundColor">@color/chip_bg_selector</item>
+        <item name="chipStrokeColor">@color/chip_stroke_selector</item>
         <item name="chipStrokeWidth">@dimen/hairline</item>
         <item name="android:textColor">@color/ink_muted</item>
         <item name="shapeAppearance">@style/ShapeAppearance.RonanSat.Small</item>
         <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.RonanSat.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/surface</item>
+        <item name="android:layout_height">@dimen/app_bar_height</item>
+        <item name="titleTextAppearance">@style/TextAppearance.RonanSat.Title</item>
+        <item name="titleTextColor">@color/ink</item>
+        <item name="navigationIconTint">@color/ink</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+
+    <style name="Widget.RonanSat.NavigationView" parent="Widget.Material3.NavigationView">
+        <item name="android:background">@color/surface</item>
+        <item name="itemTextColor">@color/nav_drawer_item_color</item>
+        <item name="itemIconTint">@color/nav_drawer_item_color</item>
+        <item name="itemTextAppearance">@style/TextAppearance.RonanSat.Body</item>
+        <item name="itemShapeFillColor">@color/brand_tint</item>
+        <item name="itemShapeAppearance">@style/ShapeAppearance.RonanSat.Small</item>
+        <item name="itemHorizontalPadding">@dimen/page_gutter</item>
+    </style>
+
+    <style name="Widget.RonanSat.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/surface</item>
+        <item name="itemIconTint">@color/nav_bottom_item_color</item>
+        <item name="itemTextColor">@color/nav_bottom_item_color</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.RonanSat.Label</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.RonanSat.BodyMuted</item>
+    </style>
+
+    <style name="Widget.RonanSat.ChoiceRow" parent="Widget.RonanSat.Card">
+        <item name="cardCornerRadius">@dimen/radius_sm</item>
+        <item name="contentPadding">@dimen/space_3</item>
+    </style>
+
+    <style name="Widget.RonanSat.StatTile" parent="Widget.RonanSat.Card.Muted">
+        <item name="contentPadding">@dimen/space_3</item>
+    </style>
+
+    <style name="Widget.RonanSat.GridCell" parent="Widget.RonanSat.Card">
+        <item name="cardCornerRadius">@dimen/radius_sm</item>
+        <item name="contentPadding">0dp</item>
+    </style>
+
+    <style name="Widget.RonanSat.Tag" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.RonanSat.Caption</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:paddingStart">@dimen/space_2</item>
+        <item name="android:paddingEnd">@dimen/space_2</item>
+        <item name="android:paddingTop">@dimen/space_1</item>
+        <item name="android:paddingBottom">@dimen/space_1</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.RonanSat.Tag.Peach" parent="Widget.RonanSat.Tag">
+        <item name="android:background">@drawable/bg_tag_peach</item>
+    </style>
+
+    <style name="Widget.RonanSat.Tag.Sky" parent="Widget.RonanSat.Tag">
+        <item name="android:background">@drawable/bg_tag_sky</item>
     </style>
 </resources>

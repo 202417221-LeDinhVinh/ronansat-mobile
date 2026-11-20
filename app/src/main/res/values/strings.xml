@@ -7,6 +7,8 @@
 
     <!-- Login -->
     <string name="login_title">Sign in</string>
+    <string name="login_welcome">Welcome to RonanSAT</string>
+    <string name="login_subtitle">Practice reading, writing and math with SAT-style questions.</string>
     <string name="login_name_hint">Full name</string>
     <string name="login_email_hint">Email</string>
     <string name="login_remember_me">Remember me</string>
@@ -19,50 +21,102 @@
     <string name="nav_practice">Practice</string>
     <string name="nav_history">History</string>
     <string name="nav_error_log">Error log</string>
+    <string name="nav_group_study">Study</string>
+    <string name="nav_group_labs">Labs</string>
+    <string name="nav_group_more">More</string>
     <string name="menu_question_bank">Question bank</string>
     <string name="menu_live_room">Live room</string>
     <string name="menu_native_lab">Native lab</string>
     <string name="menu_settings">Settings</string>
     <string name="menu_about">About</string>
     <string name="menu_logout">Log out</string>
+    <string name="menu_share_progress">Share progress</string>
+    <string name="share_progress_text">I scored %1$d on my best of %2$d RonanSAT practice tests.</string>
+    <string name="share_progress_none">I am practicing for the SAT with RonanSAT.</string>
 
     <!-- Home -->
-    <string name="home_greeting">Hello, %1$s</string>
-    <string name="home_stats_tests">Tests taken</string>
-    <string name="home_stats_best">Best score</string>
-    <string name="home_quick_start">Start practice</string>
-    <string name="home_continue">Continue last test</string>
+    <string name="home_greeting_morning">Good morning, %1$s</string>
+    <string name="home_greeting_afternoon">Good afternoon, %1$s</string>
+    <string name="home_greeting_evening">Good evening, %1$s</string>
+    <string name="home_greeting_default">Hello, %1$s</string>
+    <string name="home_stat_questions">Questions</string>
+    <string name="home_stat_reading_writing">Reading and Writing</string>
+    <string name="home_stat_math">Math</string>
+    <string name="home_stat_domains">Domains</string>
+    <string name="home_quick_start_card">Quick start</string>
+    <string name="home_quick_start_desc">Ten mixed questions with a real time limit.</string>
+    <string name="home_custom_practice">Custom practice</string>
+    <string name="home_domains_title">Domains</string>
+    <string name="home_domain_count">%1$d questions</string>
 
     <!-- Practice setup -->
     <string name="practice_setup_title">Practice setup</string>
+    <string name="practice_setup_hint">Choose a section, domains and difficulty.</string>
     <string name="practice_section">Section</string>
+    <string name="section_both">Both sections</string>
     <string name="section_reading_writing">Reading and Writing</string>
     <string name="section_math">Math</string>
+    <string name="domain_information_and_ideas">Information and Ideas</string>
+    <string name="domain_craft_and_structure">Craft and Structure</string>
+    <string name="domain_expression_of_ideas">Expression of Ideas</string>
+    <string name="domain_standard_english_conventions">Standard English Conventions</string>
+    <string name="domain_algebra">Algebra</string>
+    <string name="domain_advanced_math">Advanced Math</string>
+    <string name="domain_problem_solving_and_data_analysis">Problem-Solving and Data Analysis</string>
+    <string name="domain_geometry_and_trigonometry">Geometry and Trigonometry</string>
     <string name="practice_domains">Domains</string>
     <string name="practice_difficulty">Difficulty</string>
+    <string name="difficulty_any">Any</string>
     <string name="practice_question_count">Question count</string>
+    <string name="practice_count_value">%1$d questions</string>
     <string name="practice_timed">Timed</string>
+    <string name="practice_time_limit">Time limit: %1$s</string>
+    <string name="practice_unlimited">No time limit</string>
+    <string name="practice_matches">%1$d questions match</string>
+    <string name="practice_no_match">No questions match this filter.</string>
     <string name="practice_start">Start test</string>
 
     <!-- Test -->
     <string name="test_title">Test</string>
+    <string name="test_question_of">Question %1$d of %2$d</string>
     <string name="test_mark_review">Mark for review</string>
+    <string name="test_marked">Marked for review</string>
     <string name="test_previous">Previous</string>
     <string name="test_next">Next</string>
-    <string name="test_submit">Submit test</string>
-    <string name="test_confirm_leave">Leave the test? Your progress will be lost.</string>
-    <string name="test_confirm_submit">Submit your test now?</string>
+    <string name="test_finish">Finish</string>
+    <string name="test_leave_title">Leave this test?</string>
+    <string name="test_leave_message">Your answers will be lost.</string>
+    <string name="test_submit_title">Submit test?</string>
+    <string name="test_submit_message">You have %1$d unanswered question(s).</string>
+    <string name="test_submit_all_answered">All questions are answered. Ready to submit?</string>
+    <string name="test_numeric_hint">Enter a number or a fraction like 2/3</string>
+    <string name="test_image_description">Question diagram</string>
+    <string name="test_grid_navigator">Question navigator</string>
 
     <!-- Result -->
     <string name="result_title">Result</string>
-    <string name="result_score">Score</string>
     <string name="result_out_of">out of 1600</string>
+    <string name="result_rw_tile">Reading and Writing</string>
+    <string name="result_math_tile">Math</string>
+    <string name="result_accuracy">Accuracy %1$s</string>
     <string name="result_domain_breakdown">Domain breakdown</string>
-    <string name="result_review">Review questions</string>
+    <string name="result_table_domain">Domain</string>
+    <string name="result_table_correct">Correct</string>
+    <string name="result_table_total">Total</string>
+    <string name="result_table_accuracy">Accuracy</string>
+    <string name="result_your_answer">Your answer</string>
+    <string name="result_correct_answer">Correct answer</string>
+    <string name="result_explanation">Explanation</string>
+    <string name="result_practice_again">Practice again</string>
+    <string name="result_review_mistakes">Review mistakes</string>
+    <string name="result_share_score">Share score</string>
+    <string name="result_missing">Attempt not found.</string>
 
     <!-- History -->
     <string name="history_title">History</string>
     <string name="history_empty">No tests taken yet.</string>
+    <string name="history_item_score">Score %1$d</string>
+    <string name="history_item_questions">%1$d questions</string>
 
     <!-- Error log -->
     <string name="error_log_title">Error log</string>
@@ -71,26 +125,50 @@
     <!-- Question bank -->
     <string name="question_bank_title">Question bank</string>
     <string name="question_bank_toggle_grid">Grid view</string>
+    <string name="question_bank_toggle_list">List view</string>
+    <string name="question_action_practice">Practice this question</string>
+    <string name="question_action_copy">Copy prompt</string>
+    <string name="question_copied">Prompt copied.</string>
 
     <!-- Live room -->
     <string name="live_room_title">Live room</string>
-    <string name="live_room_join">Join room</string>
+    <string name="live_room_explainer">Rooms carry live announcements and countdowns from your study group.</string>
     <string name="live_room_room_hint">Room code</string>
+    <string name="live_room_join">Join room</string>
+    <string name="live_room_status_empty">Connect to a room to receive updates</string>
+    <string name="live_room_joined">Watching room %1$s. Announcements appear here.</string>
+    <string name="live_room_join_error">Enter a room code.</string>
 
     <!-- Native lab -->
     <string name="native_lab_title">Native lab</string>
+    <string name="native_lab_mean">Mean score</string>
+    <string name="native_lab_std_dev">Standard deviation</string>
+    <string name="native_lab_empty">Finish a test to see your statistics.</string>
+    <string name="native_lab_note">These numbers are computed in Kotlin now; the C version arrives next.</string>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_dark_mode">Dark mode</string>
     <string name="settings_daily_goal">Daily goal</string>
-    <string name="settings_clear_data">Clear data</string>
+    <string name="settings_show_timer">Show timer</string>
+    <string name="settings_lifecycle_log">Lifecycle log</string>
+    <string name="settings_clear_data">Clear history</string>
+    <string name="settings_clear_confirm_title">Clear history?</string>
+    <string name="settings_clear_confirm_message">This removes every saved attempt from this device.</string>
+    <string name="settings_history_cleared">History cleared.</string>
+    <string name="settings_minutes">%1$d min</string>
 
     <!-- About -->
     <string name="about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_device">Android %1$s (API %2$d) on %3$s</string>
+    <string name="about_concepts">Kotlin concepts in this app</string>
+    <string name="about_pick_photo">Pick a study photo</string>
     <string name="about_share_score">Share score</string>
     <string name="about_open_website">Open website</string>
     <string name="about_send_email">Send email</string>
+    <string name="about_email_subject">RonanSAT feedback</string>
+    <string name="about_no_handler">No app can handle this action.</string>
 
     <!-- Common -->
     <string name="common_back">Back</string>
@@ -99,5 +177,6 @@
     <string name="common_delete">Delete</string>
     <string name="common_loading">Loading</string>
     <string name="common_retry">Retry</string>
+    <string name="common_share_chooser">Share</string>
     <string name="snackbar_offline">You are offline. Showing saved data.</string>
 </resources>

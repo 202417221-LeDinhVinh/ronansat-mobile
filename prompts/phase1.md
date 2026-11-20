@@ -1,4 +1,4 @@
-# Phase 1: project skeleton, resources, design system, Kotlin domain
+﻿# Phase 1: project skeleton, resources, design system, Kotlin domain
 
 Read `AGENTS.md`, `PLAN.md`, `DESIGN.md` first.
 
@@ -25,11 +25,11 @@ Read `AGENTS.md`, `PLAN.md`, `DESIGN.md` first.
    - `gradle.properties`: `android.useAndroidX=true`, `kotlin.code.style=official`,
      `org.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8`, `android.nonTransitiveRClass=true`.
 
-2. **Design system resources** exactly per `DESIGN.md` §1–§3:
+2. **Design system resources** exactly per `DESIGN.md` Â§1â€“Â§3:
    `values/colors.xml`, `values-night/colors.xml`, `values/dimens.xml`, `values-sw600dp/dimens.xml`,
    `values/type.xml` (text appearances), `values/themes.xml` + `values-night/themes.xml`
    (`Theme.RonanSat`, `Theme.RonanSat.Splash`, dialog overlay), `values/styles.xml` (all widget styles
-   listed in DESIGN §3), `res/font/dm_sans.xml` + `res/font/bricolage_grotesque.xml` font families
+   listed in DESIGN Â§3), `res/font/dm_sans.xml` + `res/font/bricolage_grotesque.xml` font families
    using the TTFs copied from `design/fonts/` into `res/font/` (rename to lowercase resource names).
    Convert `design/logo.svg` to `res/drawable/ic_logo.xml` vector drawable (keep paths; viewport from
    the svg viewBox). Adaptive launcher icon (`mipmap-anydpi-v26/ic_launcher.xml` + round) using the
@@ -52,14 +52,14 @@ Read `AGENTS.md`, `PLAN.md`, `DESIGN.md` first.
      (+ `DomainScore`); `sealed interface UiState<out T>` (Loading, Success, Empty, Error);
      `sealed class Result<out T>` with `map`, `onSuccess`, `onFailure`, `getOrNull`.
    - `domain/scoring/ScoreCalculator`: interface `Scorer` + `object` implementation. Raw score per
-     section, scaled score 200–800 per section using a documented linear-with-difficulty-weight
-     formula (easy 1.0, medium 1.3, hard 1.6), total 400–1600, per-domain accuracy, accuracy %.
+     section, scaled score 200â€“800 per section using a documented linear-with-difficulty-weight
+     formula (easy 1.0, medium 1.3, hard 1.6), total 400â€“1600, per-domain accuracy, accuracy %.
      Uses default + named params, higher-order function for weighting, `inline` helper, extension
      functions (Ch2).
    - `util/Extensions.kt` (e.g. `Int.toPercent()`, `Long.formatAsTimer()` -> "mm:ss",
      `List<T>.chunkedForGrid()`, `String.isValidEmail()`), `util/AppLogger.kt` (object wrapping
      `android.util.Log` with tag "RonanSAT", debug-only via BuildConfig.DEBUG).
-   - `util/KotlinBasics.kt`: a documented showcase (Ch1–3) used by the About screen later:
+   - `util/KotlinBasics.kt`: a documented showcase (Ch1â€“3) used by the About screen later:
      val/var, null safety (`?.`, `?:`, `!!` avoided), `when`, ranges, loops, collections
      (`filter/map/groupBy/fold`), string templates, `data class copy`, destructuring, `object`,
      `companion object` factory, interface + abstract class + inheritance (`open`/`override`),
@@ -76,12 +76,13 @@ Read `AGENTS.md`, `PLAN.md`, `DESIGN.md` first.
    passage. Plus `domain/model/QuestionParser` (org.json based, no extra libs) that parses it.
 
 7. **Unit tests** (`app/src/test/...`): `ScoreCalculatorTest` (at least 8 meaningful cases:
-   all correct → 1600, all wrong → 400, weighting, per-domain accuracy, empty input), `ExtensionsTest`,
-   `KotlinBasicsTest`, `QuestionParserTest` (Robolectric, reads the real asset: count ≥ 40, every
+   all correct â†’ 1600, all wrong â†’ 400, weighting, per-domain accuracy, empty input), `ExtensionsTest`,
+   `KotlinBasicsTest`, `QuestionParserTest` (Robolectric, reads the real asset: count â‰¥ 40, every
    domain present, every MULTIPLE_CHOICE has 4 choices and its correctAnswer is one of them,
    every STUDENT_RESPONSE answer parses as a number or fraction).
 
 ## Done when
 
-`.\gradlew.bat assembleDebug testDebugUnitTest --console=plain` prints BUILD SUCCESSFUL. Then write
+`powershell -File tools\build.ps1` (bash timeout 1500000) prints BUILD SUCCESSFUL. Then write
 the `## Phase report`.
+

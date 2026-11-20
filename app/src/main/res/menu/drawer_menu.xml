@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:title="@string/nav_group_study"
+        android:enabled="false" />
+
+    <group android:id="@+id/group_study" android:checkableBehavior="single">
+        <item
+            android:id="@+id/homeFragment"
+            android:icon="@drawable/ic_home"
+            android:title="@string/nav_home" />
+        <item
+            android:id="@+id/practiceSetupFragment"
+            android:icon="@drawable/ic_practice"
+            android:title="@string/nav_practice" />
+        <item
+            android:id="@+id/historyFragment"
+            android:icon="@drawable/ic_history"
+            android:title="@string/nav_history" />
+        <item
+            android:id="@+id/errorLogFragment"
+            android:icon="@drawable/ic_error_log"
+            android:title="@string/nav_error_log" />
+        <item
+            android:id="@+id/questionBankFragment"
+            android:icon="@drawable/ic_question_bank"
+            android:title="@string/menu_question_bank" />
+    </group>
+
+    <item
+        android:title="@string/nav_group_labs"
+        android:enabled="false" />
+
+    <group android:id="@+id/group_labs" android:checkableBehavior="single">
+        <item
+            android:id="@+id/liveRoomFragment"
+            android:icon="@drawable/ic_live"
+            android:title="@string/menu_live_room" />
+        <item
+            android:id="@+id/nativeLabFragment"
+            android:icon="@drawable/ic_native_lab"
+            android:title="@string/menu_native_lab" />
+    </group>
+
+    <item
+        android:title="@string/nav_group_more"
+        android:enabled="false" />
+
+    <group android:id="@+id/group_more" android:checkableBehavior="none">
+        <item
+            android:id="@+id/settingsFragment"
+            android:icon="@drawable/ic_settings"
+            android:title="@string/menu_settings" />
+        <item
+            android:id="@+id/action_about"
+            android:icon="@drawable/ic_about"
+            android:title="@string/menu_about" />
+        <item
+            android:id="@+id/action_logout"
+            android:icon="@drawable/ic_logout"
+            android:title="@string/menu_logout" />
+    </group>
+</menu>

@@ -1,4 +1,4 @@
-# Phase 1b: Kotlin domain model, scoring, Kotlin showcase, question parser, unit tests
+﻿# Phase 1b: Kotlin domain model, scoring, Kotlin showcase, question parser, unit tests
 
 Read `AGENTS.md`, `PLAN.md`, `DESIGN.md` first. The Gradle project and resources already exist and
 build. Question content lives in `app/src/main/assets/questions_rw.json` and `questions_math.json`
@@ -47,17 +47,18 @@ Implement in package `com.ronansat.mobile` (see PLAN.md "Package layout"):
    with Robolectric so it is available) into `List<Question>`; throws `IllegalArgumentException`
    with the question id on bad data. `fun loadFromAssets(context: Context): List<Question>` reads both files.
 7. Tests in `app/src/test/java/com/ronansat/mobile/...`:
-   - `ScoreCalculatorTest` ≥ 8 cases: all correct → 1600; all wrong → 400; only math answered;
-     hard-weighted vs easy-weighted outcome differs; per-domain accuracy; empty list → 400;
+   - `ScoreCalculatorTest` â‰¥ 8 cases: all correct â†’ 1600; all wrong â†’ 400; only math answered;
+     hard-weighted vs easy-weighted outcome differs; per-domain accuracy; empty list â†’ 400;
      multiples of 10; unanswered counts as wrong.
    - `QuestionTest`: MC case-insensitivity, SR fraction/decimal equivalence, blank answer.
-   - `ExtensionsTest`, `KotlinBasicsTest` (≥ 20 concepts, covers chapters 1-3, every output non-blank).
+   - `ExtensionsTest`, `KotlinBasicsTest` (â‰¥ 20 concepts, covers chapters 1-3, every output non-blank).
    - `QuestionParserTest` (`@RunWith(RobolectricTestRunner::class)`, `@Config(sdk = [34])`): loads
-     real assets via `ApplicationProvider.getApplicationContext()`; asserts ≥ 48 questions, all 8
+     real assets via `ApplicationProvider.getApplicationContext()`; asserts â‰¥ 48 questions, all 8
      domains present, unique ids, every MC has exactly 4 choices A-D and correctAnswer among them,
      every SR answer parses as a number or a/b fraction, each section has every difficulty.
      If this test finds a real data error, report it in your phase report; do NOT edit the JSON and
      do NOT weaken the assertion.
 
-Done when `.\gradlew.bat assembleDebug testDebugUnitTest --console=plain` prints BUILD SUCCESSFUL.
+Done when `powershell -File tools\build.ps1` (bash timeout 1500000) prints BUILD SUCCESSFUL.
 Then write the `## Phase report` with the test count from `app/build/test-results`.
+

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <style name="TextAppearance.RonanSat.Display" parent="TextAppearance.Material3.DisplaySmall">
         <item name="android:fontFamily">@font/bricolage_grotesque</item>
         <item name="fontFamily">@font/bricolage_grotesque</item>
         <item name="android:textSize">28sp</item>
         <item name="android:textStyle">normal</item>
-        <item name="android:textFontWeight">800</item>
+        <item name="android:textFontWeight" tools:targetApi="p">800</item>
         <item name="android:textColor">@color/ink</item>
         <item name="android:letterSpacing">0</item>
     </style>
@@ -14,7 +14,7 @@
         <item name="fontFamily">@font/bricolage_grotesque</item>
         <item name="android:textSize">22sp</item>
         <item name="android:textStyle">normal</item>
-        <item name="android:textFontWeight">700</item>
+        <item name="android:textFontWeight" tools:targetApi="p">700</item>
         <item name="android:textColor">@color/ink</item>
         <item name="android:letterSpacing">0</item>
     </style>
@@ -63,8 +63,16 @@
         <item name="fontFamily">@font/bricolage_grotesque</item>
         <item name="android:textSize">32sp</item>
         <item name="android:textStyle">normal</item>
-        <item name="android:textFontWeight">800</item>
+        <item name="android:textFontWeight" tools:targetApi="p">800</item>
         <item name="android:textColor">@color/ink</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.RonanSat.Code" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:lineSpacingMultiplier">1.3</item>
         <item name="android:letterSpacing">0</item>
     </style>
     <style name="TextAppearance.RonanSat.Reading" parent="TextAppearance.Material3.BodyLarge">

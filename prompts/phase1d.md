@@ -1,4 +1,4 @@
-# Phase 1d: fix question data quality (JSON only)
+﻿# Phase 1d: fix question data quality (JSON only)
 
 You may edit ONLY `app/src/main/assets/questions_rw.json` and `app/src/main/assets/questions_math.json`.
 Do not create or touch any other file. Do not run Gradle. Stop as soon as the checks below pass.
@@ -29,3 +29,4 @@ foreach($f in "questions_rw.json","questions_math.json"){ $q = Get-Content "app/
 ```
 
 Re-read every question you changed and confirm the marked answer is correct. Finish with `## Phase report`.
+

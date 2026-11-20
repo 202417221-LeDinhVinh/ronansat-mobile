@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_practice_question"
+        android:title="@string/question_action_practice" />
+    <item
+        android:id="@+id/action_copy_prompt"
+        android:title="@string/question_action_copy" />
+</menu>

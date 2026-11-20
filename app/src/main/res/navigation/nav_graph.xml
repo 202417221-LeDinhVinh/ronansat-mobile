@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.ronansat.mobile.ui.home.HomeFragment"
+        android:label="@string/nav_home">
+        <action
+            android:id="@+id/action_home_to_practice_setup"
+            app:destination="@id/practiceSetupFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out" />
+        <action
+            android:id="@+id/action_home_to_test"
+            app:destination="@id/testFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/practiceSetupFragment"
+        android:name="com.ronansat.mobile.ui.practice.PracticeSetupFragment"
+        android:label="@string/practice_setup_title">
+        <deepLink app:uri="ronansat://practice" />
+        <action
+            android:id="@+id/action_practice_setup_to_test"
+            app:destination="@id/testFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/testFragment"
+        android:name="com.ronansat.mobile.ui.test.TestFragment"
+        android:label="@string/test_title">
+        <argument
+            android:name="sectionName"
+            app:argType="string" />
+        <argument
+            android:name="domainNames"
+            app:argType="string[]"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="difficultyName"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="questionCount"
+            app:argType="integer"
+            android:defaultValue="10" />
+        <argument
+            android:name="timed"
+            app:argType="boolean"
+            android:defaultValue="false" />
+        <action
+            android:id="@+id/action_test_result"
+            app:destination="@id/resultFragment"
+            app:popUpTo="@id/practiceSetupFragment"
+            app:popUpToInclusive="false"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="com.ronansat.mobile.ui.result.ResultFragment"
+        android:label="@string/result_title">
+        <argument
+            android:name="attemptId"
+            app:argType="long"
+            android:defaultValue="0L" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.ronansat.mobile.ui.history.HistoryFragment"
+        android:label="@string/history_title" />
+
+    <fragment
+        android:id="@+id/errorLogFragment"
+        android:name="com.ronansat.mobile.ui.errorlog.ErrorLogFragment"
+        android:label="@string/error_log_title" />
+
+    <fragment
+        android:id="@+id/questionBankFragment"
+        android:name="com.ronansat.mobile.ui.questionbank.QuestionBankFragment"
+        android:label="@string/question_bank_title" />
+
+    <fragment
+        android:id="@+id/liveRoomFragment"
+        android:name="com.ronansat.mobile.ui.liveroom.LiveRoomFragment"
+        android:label="@string/live_room_title" />
+
+    <fragment
+        android:id="@+id/nativeLabFragment"
+        android:name="com.ronansat.mobile.ui.nativelab.NativeLabFragment"
+        android:label="@string/native_lab_title" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.ronansat.mobile.ui.settings.SettingsFragment"
+        android:label="@string/settings_title" />
+</navigation>

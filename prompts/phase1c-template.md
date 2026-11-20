@@ -1,4 +1,4 @@
-# Phase 1c: original SAT question content ({SECTION})
+﻿# Phase 1c: original SAT question content ({SECTION})
 
 Read `PLAN.md` (sections "Hard constraints", "SAT taxonomy", "Data source"). You only create ONE file:
 `app/src/main/assets/{FILE}`. Do not touch anything else.
@@ -40,3 +40,4 @@ A JSON array. Each object:
   and confirm the count.
 - English only. Finish with a `## Phase report`: count per domain, per difficulty, per type, and the
   validation command output.
+
