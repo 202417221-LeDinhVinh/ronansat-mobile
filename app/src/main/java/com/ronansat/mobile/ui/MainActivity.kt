@@ -11,8 +11,13 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.NavigationUI
 import androidx.navigation.ui.navigateUp
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.ui.setupWithNavController
 import com.ronansat.mobile.AppContainer
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import com.ronansat.mobile.R
 import com.ronansat.mobile.RonanSatApp
 import com.ronansat.mobile.databinding.ActivityMainBinding
@@ -70,13 +75,14 @@ class MainActivity : LifecycleLoggingActivity() {
     private fun setupDrawerHeader() {
         val header = binding.navigationView.getHeaderView(0)
         val session = (application as RonanSatApp).container.session
-        val displayName = intent.getStringExtra(EXTRA_DISPLAY_NAME) ?: session.displayName
-        val email = intent.getStringExtra(EXTRA_EMAIL) ?: session.email
-
-        header.findViewById<android.widget.TextView>(R.id.drawerName).text =
-            displayName ?: getString(R.string.login_welcome)
-        header.findViewById<android.widget.TextView>(R.id.drawerEmail).text =
-            email ?: getString(R.string.login_subtitle)
+        lifecycleScope.launch {
+            val displayName = intent.getStringExtra(EXTRA_DISPLAY_NAME) ?: session.displayName.first()
+            val email = intent.getStringExtra(EXTRA_EMAIL) ?: session.email.first()
+            header.findViewById<android.widget.TextView>(R.id.drawerName).text =
+                displayName ?: getString(R.string.login_welcome)
+            header.findViewById<android.widget.TextView>(R.id.drawerEmail).text =
+                email ?: getString(R.string.login_subtitle)
+        }
     }
 
     private fun onDrawerItemSelected(item: MenuItem): Boolean {
@@ -100,12 +106,14 @@ class MainActivity : LifecycleLoggingActivity() {
 
     private fun logout() {
         val session = (application as RonanSatApp).container.session
-        session.clear()
-        val intent = Intent(this, LoginActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        lifecycleScope.launch {
+            session.clear()
+            val intent = Intent(this@MainActivity, LoginActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+            startActivity(intent)
+            finish()
         }
-        startActivity(intent)
-        finish()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -127,12 +135,12 @@ class MainActivity : LifecycleLoggingActivity() {
 
     private fun shareProgress() {
         val container = (application as RonanSatApp).container
-        val attempts = container.attemptStore.all()
-        val text = if (attempts.isEmpty()) {
+        val allAttempts = runBlocking(container.ioDispatcher) { container.attemptRepository.observeAll().first() }
+        val text = if (allAttempts.isEmpty()) {
             getString(R.string.share_progress_none)
         } else {
-            val best = attempts.maxOf { attempt -> scoreOf(container, attempt) }
-            getString(R.string.share_progress_text, best, attempts.size)
+            val best = allAttempts.maxOf { attempt -> attempt.total }
+            getString(R.string.share_progress_text, best, allAttempts.size)
         }
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"

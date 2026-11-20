@@ -4,13 +4,17 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.ronansat.mobile.R
 import com.ronansat.mobile.RonanSatApp
 import com.ronansat.mobile.databinding.FragmentHomeBinding
 import com.ronansat.mobile.domain.model.Domain
 import com.ronansat.mobile.domain.model.Section
+import androidx.lifecycle.lifecycleScope
 import com.ronansat.mobile.ui.common.LifecycleLoggingFragment
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /**
  * Home screen with greeting, stats and quick start.
@@ -23,6 +27,10 @@ class HomeFragment : LifecycleLoggingFragment() {
 
     private var binding: FragmentHomeBinding? = null
 
+    private val viewModel: HomeViewModel by viewModels {
+        com.ronansat.mobile.ui.common.RonanSatViewModelFactory((requireActivity().application as RonanSatApp).container)
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -30,6 +38,8 @@ class HomeFragment : LifecycleLoggingFragment() {
     ): View {
         val b = FragmentHomeBinding.inflate(inflater, container, false)
         binding = b
+        b.lifecycleOwner = viewLifecycleOwner
+        b.viewModel = viewModel
         return b.root
     }
 
@@ -39,16 +49,16 @@ class HomeFragment : LifecycleLoggingFragment() {
         val app = requireActivity().application as RonanSatApp
         val container = app.container
         val questions = container.questions
-        val session = container.session
-        val displayName = session.displayName ?: "Student"
-
-        val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
-        val greeting = when (hour) {
-            in 5..11 -> getString(R.string.home_greeting_morning, displayName)
-            in 12..16 -> getString(R.string.home_greeting_afternoon, displayName)
-            else -> getString(R.string.home_greeting_evening, displayName)
+        lifecycleScope.launch {
+            val displayName = container.session.displayName.first() ?: "Student"
+            val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+            val greeting = when (hour) {
+                in 5..11 -> getString(R.string.home_greeting_morning, displayName)
+                in 12..16 -> getString(R.string.home_greeting_afternoon, displayName)
+                else -> getString(R.string.home_greeting_evening, displayName)
+            }
+            b.homeGreeting.text = greeting
         }
-        b.homeGreeting.text = greeting
 
         // stat tiles
         addStatTile(b.homeStatsGrid, questions.size.toString(), getString(R.string.home_stat_questions))

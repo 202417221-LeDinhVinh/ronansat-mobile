@@ -84,3 +84,12 @@ better. Write files one at a time.
 Done when `powershell -File tools\build.ps1` (bash timeout 1500000) prints BUILD
 SUCCESSFUL. Then `## Phase report` with a "Syllabus item | file" table.
 
+
+## Design fixes from screenshot review (also do these)
+
+1. In every layout replace `<Button` with `<com.google.android.material.button.MaterialButton` so the shared button styles always apply (fragment screenshots currently show Home/Result/Test buttons with no fill or border).
+2. `Widget.RonanSat.StatTile` must be a muted panel (surface_inset background, radius, space_4 padding); apply it on Home and Result tiles.
+3. Headline/Display text must render in Bricolage Grotesque (check `type.xml` font family usage; set `android:fontFamily` on the text appearances and on the views if needed). Login title uses Headline.
+4. Result: table header row uses a surface_inset band with ink_muted caption labels and 1dp border rows; ScoreRingView caption uses DM Sans via `ResourcesCompat.getFont`.
+5. Passage card in Test must be visibly a muted panel (surface_inset + radius) with the serif Reading style.
+6. Keep the screenshot tests and update them for the new ViewModels; re-run and look at the PNGs before finishing.

@@ -1,22 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingVertical="@dimen/space_3">
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <TextView
-        android:id="@+id/errorDomain"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textAppearance="@style/TextAppearance.RonanSat.Caption" />
+    <data>
+        <variable
+            name="item"
+            type="com.ronansat.mobile.data.local.db.WrongAnswerRow" />
+    </data>
 
-    <TextView
-        android:id="@+id/errorPrompt"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_1"
-        android:maxLines="2"
-        android:ellipsize="end"
-        android:textAppearance="@style/TextAppearance.RonanSat.Body" />
-</LinearLayout>
+        android:orientation="vertical"
+        android:paddingVertical="@dimen/space_3">
+
+        <TextView
+            android:id="@+id/errorDomain"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.RonanSat.Caption" />
+
+        <TextView
+            android:id="@+id/errorPrompt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_1"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:textAppearance="@style/TextAppearance.RonanSat.Body" />
+    </LinearLayout>
+</layout>

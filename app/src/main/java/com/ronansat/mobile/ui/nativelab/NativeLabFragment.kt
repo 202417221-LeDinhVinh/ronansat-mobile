@@ -6,7 +6,8 @@ import android.view.View
 import android.view.ViewGroup
 import com.ronansat.mobile.R
 import com.ronansat.mobile.RonanSatApp
-import com.ronansat.mobile.data.local.AttemptStore
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import com.ronansat.mobile.databinding.FragmentNativeLabBinding
 import com.ronansat.mobile.domain.scoring.ScoreCalculator
 import com.ronansat.mobile.ui.common.LifecycleLoggingFragment
@@ -36,10 +37,8 @@ class NativeLabFragment : LifecycleLoggingFragment() {
         val b = binding ?: return
         val app = requireActivity().application as RonanSatApp
         val questionsById = app.container.questions.associateBy { it.id }
-        val scores = AttemptStore.all().mapNotNull { attempt ->
-            val qs = attempt.questionIds.mapNotNull { questionsById[it] }
-            if (qs.isEmpty()) null else ScoreCalculator.score(qs, attempt.answers).total
-        }
+        val attempts = runBlocking(app.container.ioDispatcher) { app.container.attemptRepository.observeAll().first() }
+        val scores = attempts.map { it.total }
         if (scores.isEmpty()) {
             b.emptyState.visibility = View.VISIBLE
             b.statsContainer.visibility = View.GONE

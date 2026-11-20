@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
+import androidx.core.content.res.ResourcesCompat
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
@@ -66,6 +67,7 @@ class ScoreRingView @JvmOverloads constructor(
     private val arcRect = RectF()
 
     init {
+        captionPaint.typeface = ResourcesCompat.getFont(context, com.ronansat.mobile.R.font.dm_sans)
         val metrics = resources.displayMetrics
         context.withStyledAttributes(attrs, R.styleable.ScoreRingView, defStyleAttr, 0) {
             strokeWidthPx = getDimension(

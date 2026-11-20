@@ -125,6 +125,15 @@
     <!-- Question bank -->
     <string name="question_bank_title">Question bank</string>
     <string name="question_bank_toggle_grid">Grid view</string>
+    <string name="common_search">Search</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_hard">Hard</string>
+    <string name="result_review_answer">Your answer: %1$s · Correct: %2$s</string>
+    <string name="error_filter_all">All</string>
+    <string name="error_filter_rw">Reading and writing</string>
+    <string name="error_filter_math">Math</string>
+    <string name="error_practice_these">Practice these</string>
     <string name="question_bank_toggle_list">List view</string>
     <string name="question_action_practice">Practice this question</string>
     <string name="question_action_copy">Copy prompt</string>

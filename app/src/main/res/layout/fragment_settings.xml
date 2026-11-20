@@ -105,7 +105,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/clearDataButton"
             style="@style/Widget.RonanSat.Button.Danger"
             android:layout_width="match_parent"

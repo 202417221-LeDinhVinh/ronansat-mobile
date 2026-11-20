@@ -6,7 +6,10 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.inputmethod.EditorInfo
 import com.ronansat.mobile.R
+import androidx.activity.viewModels
+import androidx.lifecycle.lifecycleScope
 import com.ronansat.mobile.RonanSatApp
+import kotlinx.coroutines.launch
 import com.ronansat.mobile.databinding.ActivityLoginBinding
 import com.ronansat.mobile.domain.LoginValidator
 import com.ronansat.mobile.ui.MainActivity
@@ -23,9 +26,15 @@ class LoginActivity : LifecycleLoggingActivity() {
     private lateinit var binding: ActivityLoginBinding
     private var submitAttempted = false
 
+    private val viewModel: LoginViewModel by viewModels {
+        com.ronansat.mobile.ui.common.RonanSatViewModelFactory((application as RonanSatApp).container)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
+        binding.lifecycleOwner = this
+        binding.viewModel = viewModel
         setContentView(binding.root)
 
         val watcher = object : TextWatcher {
@@ -81,17 +90,19 @@ class LoginActivity : LifecycleLoggingActivity() {
         }
 
         val session = (application as RonanSatApp).container.session
-        session.save(
-            displayName = name.trim(),
-            email = email.trim(),
-            rememberMe = binding.checkRemember.isChecked,
-        )
+        lifecycleScope.launch {
+            session.save(
+                displayName = name.trim(),
+                email = email.trim(),
+                rememberMe = binding.checkRemember.isChecked,
+            )
 
-        val intent = Intent(this, MainActivity::class.java).apply {
-            putExtra(MainActivity.EXTRA_DISPLAY_NAME, name.trim())
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            val intent = Intent(this@LoginActivity, MainActivity::class.java).apply {
+                putExtra(MainActivity.EXTRA_DISPLAY_NAME, name.trim())
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+            startActivity(intent)
+            finish()
         }
-        startActivity(intent)
-        finish()
     }
 }

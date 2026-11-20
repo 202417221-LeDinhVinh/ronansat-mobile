@@ -1,20 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/paper_bg">
+    android:background="@color/paper_bg"
+    android:orientation="vertical">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/errorList"
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/errorFilterChips"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="@dimen/page_gutter" />
-
-    <TextView
-        android:id="@+id/emptyState"
-        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="@string/error_log_empty"
-        android:textAppearance="@style/TextAppearance.RonanSat.BodyMuted" />
-</FrameLayout>
+        android:layout_margin="@dimen/page_gutter"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipAll"
+            style="@style/Widget.RonanSat.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="@string/error_filter_all" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipRw"
+            style="@style/Widget.RonanSat.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/error_filter_rw" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipMath"
+            style="@style/Widget.RonanSat.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/error_filter_math" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/errorList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="@dimen/page_gutter" />
+
+        <TextView
+            android:id="@+id/emptyState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/error_log_empty"
+            android:textAppearance="@style/TextAppearance.RonanSat.BodyMuted" />
+    </FrameLayout>
+</LinearLayout>

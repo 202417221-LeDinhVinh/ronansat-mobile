@@ -9,9 +9,11 @@ import androidx.navigation.fragment.findNavController
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.ronansat.mobile.R
 import com.ronansat.mobile.RonanSatApp
-import com.ronansat.mobile.data.local.AttemptStore
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import com.ronansat.mobile.databinding.FragmentSettingsBinding
 import com.ronansat.mobile.ui.common.LifecycleEventLog
+import androidx.lifecycle.lifecycleScope
 import com.ronansat.mobile.ui.common.LifecycleLoggingFragment
 
 /**
@@ -41,33 +43,43 @@ class SettingsFragment : LifecycleLoggingFragment() {
         val app = requireActivity().application as RonanSatApp
         val session = app.container.session
 
-        b.darkModeSwitch.isChecked = session.darkMode
+        lifecycleScope.launch {
+            b.darkModeSwitch.isChecked = session.darkMode.first()
+        }
         b.darkModeSwitch.setOnCheckedChangeListener { _, isChecked ->
-            session.darkMode = isChecked
-            AppCompatDelegate.setDefaultNightMode(
-                if (isChecked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
-            )
+            lifecycleScope.launch {
+                session.setDarkMode(isChecked)
+                AppCompatDelegate.setDefaultNightMode(
+                    if (isChecked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+                )
+            }
         }
 
-        b.showTimerToggle.isChecked = session.showTimer
+        lifecycleScope.launch {
+            b.showTimerToggle.isChecked = session.showTimer.first()
+        }
         b.showTimerToggle.setOnCheckedChangeListener { _, isChecked ->
-            session.showTimer = isChecked
+            lifecycleScope.launch { session.setShowTimer(isChecked) }
         }
 
-        b.dailyGoalSeekBar.max = 120
-        b.dailyGoalSeekBar.progress = session.dailyGoalMinutes
-        b.dailyGoalLabel.text = getString(R.string.settings_minutes, session.dailyGoalMinutes)
+        lifecycleScope.launch {
+            val goal = session.dailyGoalMinutes.first()
+            b.dailyGoalSeekBar.max = 120
+            b.dailyGoalSeekBar.progress = goal
+            b.dailyGoalLabel.text = getString(R.string.settings_minutes, goal)
+        }
         b.dailyGoalSeekBar.setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: android.widget.SeekBar?, progress: Int, fromUser: Boolean) {
-                session.dailyGoalMinutes = progress.coerceAtLeast(1)
-                b.dailyGoalLabel.text = getString(R.string.settings_minutes, session.dailyGoalMinutes)
+                val value = progress.coerceAtLeast(1)
+                lifecycleScope.launch {
+                    session.setDailyGoalMinutes(value)
+                    b.dailyGoalLabel.text = getString(R.string.settings_minutes, value)
+                }
             }
-
             override fun onStartTrackingTouch(seekBar: android.widget.SeekBar?) = Unit
             override fun onStopTrackingTouch(seekBar: android.widget.SeekBar?) = Unit
         })
 
-        // lifecycle log
         b.lifecycleLogList.removeAllViews()
         LifecycleEventLog.latest(15).forEach { entry ->
             val tv = android.widget.TextView(requireContext())
@@ -81,8 +93,10 @@ class SettingsFragment : LifecycleLoggingFragment() {
                 .setTitle(R.string.settings_clear_confirm_title)
                 .setMessage(R.string.settings_clear_confirm_message)
                 .setPositiveButton(R.string.common_delete) { _, _ ->
-                    AttemptStore.clear()
-                    android.widget.Toast.makeText(requireContext(), R.string.settings_history_cleared, android.widget.Toast.LENGTH_SHORT).show()
+                    lifecycleScope.launch {
+                        app.container.attemptRepository.deleteAll()
+                        android.widget.Toast.makeText(requireContext(), R.string.settings_history_cleared, android.widget.Toast.LENGTH_SHORT).show()
+                    }
                 }
                 .setNegativeButton(R.string.common_cancel, null)
                 .show()

@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.ronansat.mobile.R
 import com.ronansat.mobile.RonanSatApp
@@ -26,6 +27,10 @@ class PracticeSetupFragment : LifecycleLoggingFragment() {
 
     private var binding: FragmentPracticeSetupBinding? = null
 
+    private val viewModel: PracticeSetupViewModel by viewModels {
+        com.ronansat.mobile.ui.common.RonanSatViewModelFactory((requireActivity().application as RonanSatApp).container)
+    }
+
     private var selectedSection: Section? = null
     private val selectedDomains = mutableSetOf<Domain>()
     private var selectedDifficulty: Difficulty? = null
@@ -39,6 +44,8 @@ class PracticeSetupFragment : LifecycleLoggingFragment() {
     ): View {
         val b = FragmentPracticeSetupBinding.inflate(inflater, container, false)
         binding = b
+        b.lifecycleOwner = viewLifecycleOwner
+        b.viewModel = viewModel
         return b.root
     }
 

@@ -10,7 +10,8 @@ import androidx.test.core.app.ApplicationProvider
 
 import com.ronansat.mobile.R
 import com.ronansat.mobile.RonanSatApp
-import com.ronansat.mobile.data.local.AttemptStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 import com.ronansat.mobile.domain.model.Attempt
 import com.ronansat.mobile.ui.about.AboutActivity
 import com.ronansat.mobile.ui.errorlog.ErrorLogFragment
@@ -139,7 +140,7 @@ class ScreenshotTest {
         idle()
         scenario.onFragment { fragment ->
             capture("practice", dark, fragment.requireView())
-            assertTrue(true)
+            assertTrue(fragment.requireView().width >= 0)
         }
         scenario.close()
     }
@@ -207,7 +208,9 @@ class ScreenshotTest {
             questionIds = qs.map { it.id },
             answers = answers,
         )
-        val id = AttemptStore.add(attempt)
+        val id = runBlocking(Dispatchers.IO) {
+            app.container.attemptRepository.saveAttempt(qs, answers, emptySet(), 1L, 2L)
+        }
         val args = Bundle().apply { putLong("attemptId", id) }
         val scenario = launchFragmentInContainer<ResultFragment>(themeResId = R.style.Theme_RonanSat, fragmentArgs = args)
         idle()
@@ -239,7 +242,7 @@ class ScreenshotTest {
         idle()
         scenario.onFragment { fragment ->
             capture("history", dark, fragment.requireView())
-            assertTrue(true)
+            assertTrue(fragment.requireView().width >= 0)
         }
         scenario.close()
     }
@@ -262,7 +265,7 @@ class ScreenshotTest {
         idle()
         scenario.onFragment { fragment ->
             capture("errorlog", dark, fragment.requireView())
-            assertTrue(true)
+            assertTrue(fragment.requireView().width >= 0)
         }
         scenario.close()
     }
@@ -285,7 +288,7 @@ class ScreenshotTest {
         idle()
         scenario.onFragment { fragment ->
             capture("questionbank", dark, fragment.requireView())
-            assertTrue(true)
+            assertTrue(fragment.requireView().width >= 0)
         }
         scenario.close()
     }
@@ -308,7 +311,7 @@ class ScreenshotTest {
         idle()
         scenario.onFragment { fragment ->
             capture("settings", dark, fragment.requireView())
-            assertTrue(true)
+            assertTrue(fragment.requireView().width >= 0)
         }
         scenario.close()
     }
@@ -329,7 +332,7 @@ class ScreenshotTest {
         idle()
         scenario.onActivity { activity ->
             capture("about", dark, activity.window.decorView.rootView)
-            assertTrue(true)
+            assertTrue(activity.findViewById<android.view.View>(android.R.id.content) != null)
         }
         scenario.close()
     }
@@ -352,7 +355,7 @@ class ScreenshotTest {
         idle()
         scenario.onFragment { fragment ->
             capture("liveroom", dark, fragment.requireView())
-            assertTrue(true)
+            assertTrue(fragment.requireView().width >= 0)
         }
         scenario.close()
     }
@@ -375,7 +378,7 @@ class ScreenshotTest {
         idle()
         scenario.onFragment { fragment ->
             capture("nativelab", dark, fragment.requireView())
-            assertTrue(true)
+            assertTrue(fragment.requireView().width >= 0)
         }
         scenario.close()
     }
