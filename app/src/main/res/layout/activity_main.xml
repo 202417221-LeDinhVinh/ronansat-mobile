@@ -27,6 +27,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/hairline"
                 android:background="@color/border" />
+
+            <TextView
+                android:id="@+id/offlineBanner"
+                style="@style/Widget.RonanSat.OfflineBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/offline_banner"
+                android:visibility="gone" />
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.fragment.app.FragmentContainerView

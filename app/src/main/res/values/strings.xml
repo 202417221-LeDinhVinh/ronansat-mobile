@@ -193,4 +193,60 @@
     <string name="test_navigator_answered">Answered</string>
     <string name="test_navigator_unanswered">Unanswered</string>
     <string name="test_navigator_flagged">Flagged</string>
+
+    <!-- Ch11 Internet -->
+    <string name="offline_banner">You are offline. Showing saved data.</string>
+    <string name="question_bank_sync">Sync</string>
+    <string name="sync_updated">Updated %1$d questions</string>
+    <string name="sync_error_network">Could not reach the question server. Showing saved questions.</string>
+    <string name="sync_error_server">The question server is unavailable. Try again later.</string>
+    <string name="sync_error_data">The question download was invalid. Showing saved questions.</string>
+    <string name="sync_error_generic">Sync failed.</string>
+    <string name="settings_notifications">Live room notifications</string>
+    <string name="settings_notifications_denied">Notifications are blocked. Allow them in system settings to receive live countdowns.</string>
+    <string name="image_fullscreen">Question image</string>
+    <string name="image_close">Close image</string>
+
+    <!-- Ch12 NDK / JNI -->
+    <string name="native_lab_hello">Hello from C</string>
+    <string name="native_lab_run">Run benchmark</string>
+    <string name="native_lab_benchmark_title">C versus Kotlin</string>
+    <string name="native_lab_col_metric">Metric</string>
+    <string name="native_lab_col_c">C</string>
+    <string name="native_lab_col_kotlin">Kotlin</string>
+    <string name="native_lab_col_time_c">C time</string>
+    <string name="native_lab_col_time_kotlin">Kotlin time</string>
+    <string name="native_lab_row_mean">Mean</string>
+    <string name="native_lab_row_std_dev">Standard deviation</string>
+    <string name="native_lab_row_scale">Scaled section</string>
+    <string name="native_lab_unavailable">The native library is unavailable here. Showing the Kotlin reference only.</string>
+    <string name="native_lab_na">N/A</string>
+    <string name="native_lab_nanos">%1$d ns</string>
+    <string name="native_lab_iterations">%1$d iterations</string>
+    <string name="native_lab_attempt">Attempt %1$d</string>
+
+    <!-- Ch13 IoT / MQTT -->
+    <string name="live_connect">Connect</string>
+    <string name="live_disconnect">Disconnect</string>
+    <string name="live_status">Status: %1$s</string>
+    <string name="live_state_disconnected">Disconnected</string>
+    <string name="live_state_connecting">Connecting</string>
+    <string name="live_state_connected">Connected</string>
+    <string name="live_state_error">Error: %1$s</string>
+    <string name="live_message_hint">Message</string>
+    <string name="live_send">Send</string>
+    <string name="live_countdown_minutes">%1$d min remaining</string>
+    <string name="live_countdown_icon">Countdown</string>
+    <string name="live_announcement_sender">From %1$s</string>
+    <string name="live_notification_title">Live room countdown</string>
+    <string name="live_notification_channel">live_room</string>
+    <string name="live_notification_channel_name">Live room</string>
+    <string name="live_notification_body">Your study group sent a countdown.</string>
+    <string name="live_room_default">demo</string>
+    <string name="live_sender_you">You</string>
+    <string name="live_sender_unknown">Unknown</string>
+    <string name="live_error_connect">Could not connect to the live room.</string>
+    <string name="live_error_lost">Connection to the live room was lost.</string>
+    <string name="live_error_subscribe">Could not subscribe to the room.</string>
+    <string name="live_error_publish">Could not send the message.</string>
 </resources>

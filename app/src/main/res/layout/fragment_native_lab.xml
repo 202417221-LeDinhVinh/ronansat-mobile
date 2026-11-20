@@ -17,38 +17,72 @@
             android:textAppearance="@style/TextAppearance.RonanSat.Headline" />
 
         <TextView
+            android:id="@+id/helloText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_1"
+            android:textAppearance="@style/TextAppearance.RonanSat.BodyMuted" />
+
+        <TextView
             android:id="@+id/emptyState"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_4"
             android:text="@string/native_lab_empty"
-            android:textAppearance="@style/TextAppearance.RonanSat.BodyMuted" />
+            android:textAppearance="@style/TextAppearance.RonanSat.BodyMuted"
+            android:visibility="gone" />
 
-        <LinearLayout
-            android:id="@+id/statsContainer"
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.RonanSat.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_5">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/native_lab_benchmark_title"
+                    android:textAppearance="@style/TextAppearance.RonanSat.Title" />
+
+                <TextView
+                    android:id="@+id/iterationsLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_1"
+                    android:textAppearance="@style/TextAppearance.RonanSat.Caption" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_3">
+
+                    <TableLayout
+                        android:id="@+id/benchmarkTable"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:stretchColumns="0" />
+                </HorizontalScrollView>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/runBenchmarkButton"
+            style="@style/Widget.RonanSat.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_5"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/meanLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.RonanSat.Title" />
-
-            <TextView
-                android:id="@+id/stdDevLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_2"
-                android:textAppearance="@style/TextAppearance.RonanSat.Title" />
-        </LinearLayout>
+            android:text="@string/native_lab_run" />
 
         <TextView
+            android:id="@+id/nativeNote"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_5"
+            android:layout_marginTop="@dimen/space_3"
             android:text="@string/native_lab_note"
             android:textAppearance="@style/TextAppearance.RonanSat.BodyMuted" />
     </LinearLayout>

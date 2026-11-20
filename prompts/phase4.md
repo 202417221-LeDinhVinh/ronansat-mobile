@@ -78,3 +78,9 @@ be ported) and a "Demo script" (ordered steps to present each chapter in the run
 Done when `powershell -File tools\build.ps1` (bash timeout 1500000) prints BUILD
 SUCCESSFUL. Then `## Phase report` with a "Syllabus item | file" table.
 
+
+## Reviewer fixes carried from phase 3 (do these too)
+
+1. **Result screen shows the score twice**: the static ScoreRingView/stat tiles/TableLayout block AND the multi-type list's ScoreHeader. Keep ONE: the RecyclerView with the ScoreHeader item (ring + two section tiles), then a DomainTable item that contains the TableLayout breakdown (syllabus Ch5 TableLayout), then SectionHeader + QuestionReview items. Remove the duplicate static views. Wrap the buttons into a footer item or a bottom bar.
+2. `Widget.RonanSat.StatTile` must visibly be a muted panel: `surface_inset` background with `radius` corners (use a shape drawable `bg_stat_tile.xml`) and `space_4` padding, used on Home and Result.
+3. Strengthen thin tests (each must exercise production code): `QuestionDaoTest` ≥ 4 tests (insert/count, filter by section+domain+difficulty, getByIds, observe Flow), `AttemptDaoTest` ≥ 4 (insert + observeWithAnswers relation, cascade delete of answer records, best total, wrong-answer join), `TestViewModelTest` ≥ 5 (answer, next/previous bounds, flag toggle, SavedStateHandle restore, finish emits navigate event with the saved id).

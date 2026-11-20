@@ -216,9 +216,20 @@ class ScreenshotTest {
         idle()
         scenario.onFragment { fragment -> attachNav(fragment) }
         idle()
+        var list: androidx.recyclerview.widget.RecyclerView? = null
+        scenario.onFragment { fragment ->
+            list = fragment.requireView().findViewById(R.id.reviewList)
+        }
+        var waits = 0
+        while ((list?.adapter?.itemCount ?: 0) == 0 && waits < 40) {
+            idle()
+            java.lang.Thread.sleep(20)
+            waits++
+        }
         scenario.onFragment { fragment ->
             capture("result", dark, fragment.requireView())
-            val ring = fragment.requireView().findViewById<com.ronansat.mobile.ui.common.ScoreRingView>(R.id.scoreRing)
+            assertTrue(list!!.adapter!!.itemCount > 0)
+            val ring = fragment.requireView().findViewById<com.ronansat.mobile.ui.common.ScoreRingView>(R.id.resultScoreRing)
             assertTrue(ring.score > 0)
         }
         scenario.close()

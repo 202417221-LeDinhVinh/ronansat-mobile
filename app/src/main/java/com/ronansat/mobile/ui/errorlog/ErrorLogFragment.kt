@@ -13,10 +13,16 @@ import com.ronansat.mobile.RonanSatApp
 import com.ronansat.mobile.databinding.FragmentErrorLogBinding
 import com.ronansat.mobile.domain.model.Domain
 import com.ronansat.mobile.domain.model.Section
+import com.ronansat.mobile.ui.common.BindingAdapters
 import com.ronansat.mobile.ui.common.BorderItemDecoration
+import com.ronansat.mobile.ui.common.FullscreenImageDialog
 import com.ronansat.mobile.ui.common.LifecycleLoggingFragment
 import com.ronansat.mobile.data.local.db.WrongAnswerRow
 
+/**
+ * Wrong-answer review with multi-view-type headers and Coil diagram previews.
+ * Syllabus: Ch11 Internet
+ */
 class ErrorLogFragment : LifecycleLoggingFragment() {
 
     private var binding: FragmentErrorLogBinding? = null
@@ -101,6 +107,18 @@ class ErrorLogFragment : LifecycleLoggingFragment() {
             text = row.explanation
             setTextAppearance(R.style.TextAppearance_RonanSat_BodyMuted)
         })
+        if (!row.imageUrl.isNullOrBlank()) {
+            container.addView(android.widget.ImageView(requireContext()).apply {
+                layoutParams = android.widget.LinearLayout.LayoutParams(
+                    android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                    resources.getDimensionPixelSize(R.dimen.about_photo_height),
+                ).apply { topMargin = resources.getDimensionPixelSize(R.dimen.space_2) }
+                scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+                contentDescription = getString(R.string.test_image_description)
+                BindingAdapters.setImageUrl(this, row.imageUrl)
+                setOnClickListener { FullscreenImageDialog.show(childFragmentManager, row.imageUrl) }
+            })
+        }
         container.addView(com.google.android.material.button.MaterialButton(requireContext()).apply {
             text = getString(R.string.error_practice_these)
             setOnClickListener {

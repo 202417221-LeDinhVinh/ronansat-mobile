@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_5"
+        android:orientation="vertical">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonPracticeAgain"
+            style="@style/Widget.RonanSat.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/result_practice_again" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonReviewMistakes"
+            style="@style/Widget.RonanSat.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2"
+            android:text="@string/result_review_mistakes" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonShareScore"
+            style="@style/Widget.RonanSat.Button.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2"
+            android:text="@string/result_share_score" />
+    </LinearLayout>
+</layout>

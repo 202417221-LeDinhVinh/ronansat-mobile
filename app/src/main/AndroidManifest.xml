@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Syllabus Ch4: declare required permissions -->
+    <!-- Syllabus Ch4: INTERNET and ACCESS_NETWORK_STATE are normal permissions. The system grants
+         them when the app is installed, so no runtime request is needed. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Syllabus Ch11: POST_NOTIFICATIONS is a dangerous (runtime) permission on API 33+.
+         SettingsFragment requests it with registerForActivityResult(RequestPermission()). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application

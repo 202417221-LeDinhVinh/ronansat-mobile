@@ -10,4 +10,9 @@
         android:id="@+id/action_toggle_grid"
         android:title="@string/question_bank_toggle_grid"
         app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_sync"
+        android:icon="@drawable/ic_sync"
+        android:title="@string/question_bank_sync"
+        app:showAsAction="ifRoom" />
 </menu>

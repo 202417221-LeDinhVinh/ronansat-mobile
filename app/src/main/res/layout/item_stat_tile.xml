@@ -7,29 +7,24 @@
             type="String" />
     </data>
 
-    <com.google.android.material.card.MaterialCardView
+    <LinearLayout
         style="@style/Widget.RonanSat.StatTile"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_columnWeight="1">
+        android:layout_columnWeight="1"
+        android:orientation="vertical">
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/statValue"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:textAppearance="@style/TextAppearance.RonanSat.Stat" />
 
-            <TextView
-                android:id="@+id/statValue"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.RonanSat.Stat" />
-
-            <TextView
-                android:id="@+id/statCaption"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_1"
-                android:textAppearance="@style/TextAppearance.RonanSat.Caption" />
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
+        <TextView
+            android:id="@+id/statCaption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_1"
+            android:textAppearance="@style/TextAppearance.RonanSat.Caption" />
+    </LinearLayout>
 </layout>

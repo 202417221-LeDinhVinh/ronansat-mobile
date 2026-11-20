@@ -11,8 +11,9 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.NavigationUI
 import androidx.navigation.ui.navigateUp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.ui.setupWithNavController
 import com.ronansat.mobile.AppContainer
 import kotlinx.coroutines.flow.first
@@ -32,6 +33,7 @@ import com.ronansat.mobile.ui.login.LoginActivity
  *
  * Syllabus: Ch6 Navigation
  * Syllabus: Ch7 Lifecycles
+ * Syllabus: Ch11 Internet
  */
 class MainActivity : LifecycleLoggingActivity() {
 
@@ -69,6 +71,20 @@ class MainActivity : LifecycleLoggingActivity() {
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val onTestScreen = destination.id == R.id.testFragment
             binding.bottomNav.visibility = if (onTestScreen) View.GONE else View.VISIBLE
+        }
+
+        observeConnectivity()
+    }
+
+    /** Shows the slim muted bar under the toolbar whenever the device has no usable network. */
+    private fun observeConnectivity() {
+        val monitor = (application as RonanSatApp).container.networkMonitor
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                monitor.isOnline.collect { online ->
+                    binding.offlineBanner.visibility = if (online) View.GONE else View.VISIBLE
+                }
+            }
         }
     }
 

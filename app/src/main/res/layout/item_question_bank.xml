@@ -56,6 +56,16 @@
                 android:maxLines="2"
                 android:ellipsize="end"
                 android:textAppearance="@style/TextAppearance.RonanSat.Body" />
+
+            <ImageView
+                android:id="@+id/qbImage"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/about_photo_height"
+                android:layout_marginTop="@dimen/space_2"
+                android:contentDescription="@string/test_image_description"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                app:imageUrl="@{item.imageUrl}" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 </layout>

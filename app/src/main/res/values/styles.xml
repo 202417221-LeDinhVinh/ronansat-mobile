@@ -93,8 +93,9 @@
         <item name="contentPadding">@dimen/space_3</item>
     </style>
 
-    <style name="Widget.RonanSat.StatTile" parent="Widget.RonanSat.Card.Muted">
-        <item name="contentPadding">@dimen/space_3</item>
+    <style name="Widget.RonanSat.StatTile" parent="">
+        <item name="android:background">@drawable/bg_stat_tile</item>
+        <item name="android:padding">@dimen/space_4</item>
     </style>
 
     <style name="Widget.RonanSat.GridCell" parent="Widget.RonanSat.Card">
@@ -110,6 +111,16 @@
         <item name="android:paddingTop">@dimen/space_1</item>
         <item name="android:paddingBottom">@dimen/space_1</item>
         <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.RonanSat.OfflineBanner" parent="">
+        <item name="android:background">@color/surface_inset</item>
+        <item name="android:textAppearance">@style/TextAppearance.RonanSat.Caption</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/page_gutter</item>
+        <item name="android:paddingEnd">@dimen/page_gutter</item>
+        <item name="android:paddingTop">@dimen/space_1</item>
+        <item name="android:paddingBottom">@dimen/space_1</item>
     </style>
 
     <style name="Widget.RonanSat.Tag.Peach" parent="Widget.RonanSat.Tag">

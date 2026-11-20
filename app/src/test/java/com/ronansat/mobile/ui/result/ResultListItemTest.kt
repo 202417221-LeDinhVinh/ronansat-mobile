@@ -11,7 +11,7 @@ import org.junit.Test
 class ResultListItemTest {
 
     @Test
-    fun buildingItemsProducesHeadersInOrder() {
+    fun buildingItemsProducesOneHeaderOneTableAndSectionsInOrder() {
         val questions = listOf(
             com.ronansat.mobile.domain.model.Question(
                 id = "rw", section = Section.READING_WRITING, domain = Domain.INFORMATION_AND_IDEAS,
@@ -40,16 +40,21 @@ class ResultListItemTest {
 
         val items = ResultViewModel.buildItems(report, questions, mapOf("rw" to "A"))
 
-        assertTrue(items[0] is ResultListItem.ScoreHeader)
-        assertTrue(items[1] is ResultListItem.DomainRow)
-        assertTrue(items[2] is ResultListItem.DomainRow)
-        assertTrue(items[3] is ResultListItem.SectionHeader)
-        assertEquals("Reading and Writing", (items[3] as ResultListItem.SectionHeader).title)
-        assertTrue(items[4] is ResultListItem.QuestionReview)
-        assertTrue((items[4] as ResultListItem.QuestionReview).correct)
-        assertTrue(items[5] is ResultListItem.SectionHeader)
-        assertEquals("Math", (items[5] as ResultListItem.SectionHeader).title)
-        assertTrue(items[6] is ResultListItem.QuestionReview)
         assertEquals(7, items.size)
+        assertTrue(items[0] is ResultListItem.ScoreHeader)
+        assertEquals(1100, (items[0] as ResultListItem.ScoreHeader).total)
+        assertTrue(items[1] is ResultListItem.DomainTable)
+        assertEquals(2, (items[1] as ResultListItem.DomainTable).domainScores.size)
+        assertTrue(items[2] is ResultListItem.SectionHeader)
+        assertEquals("Reading and Writing", (items[2] as ResultListItem.SectionHeader).title)
+        assertTrue(items[3] is ResultListItem.QuestionReview)
+        assertTrue((items[3] as ResultListItem.QuestionReview).correct)
+        assertTrue(items[4] is ResultListItem.SectionHeader)
+        assertEquals("Math", (items[4] as ResultListItem.SectionHeader).title)
+        assertTrue(items[5] is ResultListItem.QuestionReview)
+        assertTrue(items[6] is ResultListItem.Footer)
+        assertEquals(1, items.count { it is ResultListItem.ScoreHeader })
+        assertEquals(1, items.count { it is ResultListItem.DomainTable })
+        assertEquals(1, items.count { it is ResultListItem.Footer })
     }
 }

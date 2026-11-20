@@ -44,9 +44,7 @@ class ResultViewModel(
             val items = mutableListOf<ResultListItem>()
             val accuracy = if (report.totalCount == 0) 0 else (report.correctCount * 100 / report.totalCount)
             items += ResultListItem.ScoreHeader(report.total, report.rwScaled, report.mathScaled, accuracy)
-            report.domainScores.forEach { ds ->
-                items += ResultListItem.DomainRow(ds.domain, ds.correct, ds.total, (ds.accuracy * 100).toInt())
-            }
+            items += ResultListItem.DomainTable(report.domainScores, accuracy)
             items += ResultListItem.SectionHeader("Reading and Writing")
             questions.filter { it.section == com.ronansat.mobile.domain.model.Section.READING_WRITING }.forEach { q ->
                 items += ResultListItem.QuestionReview(q, answers[q.id], q.isCorrect(answers[q.id]))
@@ -55,6 +53,7 @@ class ResultViewModel(
             questions.filter { it.section == com.ronansat.mobile.domain.model.Section.MATH }.forEach { q ->
                 items += ResultListItem.QuestionReview(q, answers[q.id], q.isCorrect(answers[q.id]))
             }
+            items += ResultListItem.Footer
             return items
         }
     }

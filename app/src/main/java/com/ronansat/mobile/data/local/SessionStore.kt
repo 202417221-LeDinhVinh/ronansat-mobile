@@ -27,11 +27,13 @@ interface SessionStore {
     val darkMode: Flow<Boolean>
     val showTimer: Flow<Boolean>
     val dailyGoalMinutes: Flow<Int>
+    val liveNotifications: Flow<Boolean>
 
     suspend fun save(displayName: String, email: String, rememberMe: Boolean)
     suspend fun setDarkMode(value: Boolean)
     suspend fun setShowTimer(value: Boolean)
     suspend fun setDailyGoalMinutes(value: Int)
+    suspend fun setLiveNotifications(value: Boolean)
     suspend fun clear()
 }
 
@@ -52,6 +54,7 @@ class DataStoreSessionStore(
     override val darkMode: Flow<Boolean> = store.data.map { it[KEY_DARK_MODE] ?: false }
     override val showTimer: Flow<Boolean> = store.data.map { it[KEY_SHOW_TIMER] ?: true }
     override val dailyGoalMinutes: Flow<Int> = store.data.map { it[KEY_DAILY_GOAL] ?: DEFAULT_DAILY_GOAL_MINUTES }
+    override val liveNotifications: Flow<Boolean> = store.data.map { it[KEY_LIVE_NOTIFICATIONS] ?: true }
 
     override suspend fun save(displayName: String, email: String, rememberMe: Boolean) {
         withContext(ioDispatcher) {
@@ -75,6 +78,10 @@ class DataStoreSessionStore(
         withContext(ioDispatcher) { store.edit { it[KEY_DAILY_GOAL] = value } }
     }
 
+    override suspend fun setLiveNotifications(value: Boolean) {
+        withContext(ioDispatcher) { store.edit { it[KEY_LIVE_NOTIFICATIONS] = value } }
+    }
+
     override suspend fun clear() {
         withContext(ioDispatcher) { store.edit { it.clear() } }
     }
@@ -86,6 +93,7 @@ class DataStoreSessionStore(
         private val KEY_DARK_MODE = booleanPreferencesKey("dark_mode")
         private val KEY_SHOW_TIMER = booleanPreferencesKey("show_timer")
         private val KEY_DAILY_GOAL = intPreferencesKey("daily_goal_minutes")
+        private val KEY_LIVE_NOTIFICATIONS = booleanPreferencesKey("live_notifications")
         private const val DEFAULT_DAILY_GOAL_MINUTES = 30
     }
 }

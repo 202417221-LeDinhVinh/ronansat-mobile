@@ -9,6 +9,7 @@ plugins {
 android {
     namespace = "com.ronansat.mobile"
     compileSdk = 35
+    ndkVersion = "27.0.12077973"
 
     defaultConfig {
         applicationId = "com.ronansat.mobile"
@@ -18,6 +19,16 @@ android {
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "QUESTIONS_BASE_URL", "\"https://raw.githubusercontent.com/RONAN-SAT/ronansat-mobile/main/app/src/main/assets/\"")
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
 
     buildTypes {
@@ -96,7 +107,7 @@ dependencies {
     testImplementation(libs.truth)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.androidx.room.testing)
-    androidTestImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.okhttp.mockwebserver)
     debugImplementation(libs.androidx.fragment.testing.manifest)
     testImplementation(libs.androidx.fragment.testing)
     testImplementation(libs.androidx.navigation.testing)

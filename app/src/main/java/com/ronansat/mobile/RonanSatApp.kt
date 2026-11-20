@@ -6,10 +6,14 @@ import com.ronansat.mobile.data.local.QuestionParser
 import com.ronansat.mobile.data.local.SessionStore
 import com.ronansat.mobile.data.local.db.RonanSatDatabase
 import com.ronansat.mobile.data.local.prefs.UserPreferences
+import com.ronansat.mobile.data.remote.NetworkMonitor
+import com.ronansat.mobile.data.remote.NetworkModule
 import com.ronansat.mobile.data.repository.AttemptRepository
 import com.ronansat.mobile.data.repository.QuestionRepository
 import com.ronansat.mobile.data.repository.StatsRepository
 import com.ronansat.mobile.domain.model.Question
+import com.ronansat.mobile.mqtt.LiveRoomClient
+import com.ronansat.mobile.util.AppForegroundTracker
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -26,6 +30,11 @@ fun isRobolectricEnvironment(): Boolean = try {
 }
 
 class RonanSatApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        AppForegroundTracker.install(this)
+    }
+
     val container: AppContainer by lazy {
         val isRobolectric = isRobolectricEnvironment()
         val dispatcher = if (isRobolectric) kotlinx.coroutines.Dispatchers.Unconfined else kotlinx.coroutines.Dispatchers.IO
@@ -39,7 +48,7 @@ class RonanSatApp : Application() {
  * Syllabus: Ch9 Persistence
  */
 class AppContainer(
-    private val appContext: Context,
+    val appContext: Context,
     val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
     allowMainThreadQueries: Boolean = false,
 ) {
@@ -49,8 +58,13 @@ class AppContainer(
 
     val session: SessionStore by lazy { userPreferences }
 
+    val networkMonitor: NetworkMonitor by lazy { NetworkMonitor(appContext) }
+
+    /** Creates one MQTT client per live room ViewModel. Syllabus: Ch13 IoT */
+    fun createLiveRoomClient(): LiveRoomClient = LiveRoomClient(appContext, ioDispatcher)
+
     val questionRepository: QuestionRepository by lazy {
-        QuestionRepository(database.questionDao(), appContext, ioDispatcher)
+        QuestionRepository(database.questionDao(), appContext, NetworkModule.questionApi(), ioDispatcher)
     }
 
     val attemptRepository: AttemptRepository by lazy {

@@ -15,13 +15,21 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 import com.ronansat.mobile.R
 import com.ronansat.mobile.RonanSatApp
 import com.ronansat.mobile.databinding.FragmentQuestionBankBinding
+import com.ronansat.mobile.databinding.ItemQuestionBankBinding
 import com.ronansat.mobile.domain.model.Question
 import com.ronansat.mobile.domain.model.Section
+import com.ronansat.mobile.ui.common.FullscreenImageDialog
 import com.ronansat.mobile.ui.common.LifecycleLoggingFragment
 
+/**
+ * Offline-first question browser with pull-to-refresh and a toolbar Sync action.
+ * Syllabus: Ch10 Advanced RecyclerView
+ * Syllabus: Ch11 Internet
+ */
 class QuestionBankFragment : LifecycleLoggingFragment() {
 
     private var binding: FragmentQuestionBankBinding? = null
@@ -50,12 +58,26 @@ class QuestionBankFragment : LifecycleLoggingFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val b = binding ?: return
-        val adapter = QuestionBankAdapter { q, anchor -> showOverflow(q, anchor) }
+        val adapter = QuestionBankAdapter(
+            onOverflow = { q, anchor -> showOverflow(q, anchor) },
+            onImage = { q -> FullscreenImageDialog.show(childFragmentManager, q.imageUrl) },
+        )
         b.questionList.adapter = adapter
         applyLayoutManager(b.questionList)
 
         viewModel.items.observe(viewLifecycleOwner) { questions ->
             adapter.submitList(buildItems(questions))
+        }
+
+        b.swipeRefresh.setOnRefreshListener { viewModel.sync() }
+        viewModel.syncing.observe(viewLifecycleOwner) { syncing ->
+            b.syncProgress.visibility = if (syncing) View.VISIBLE else View.GONE
+            b.swipeRefresh.isRefreshing = syncing
+        }
+        viewModel.syncMessage.observe(viewLifecycleOwner) { event ->
+            event.getContentIfNotHandled()?.let { message ->
+                Snackbar.make(b.root, message, Snackbar.LENGTH_LONG).show()
+            }
         }
 
         requireActivity().addMenuProvider(object : MenuProvider {
@@ -77,6 +99,10 @@ class QuestionBankFragment : LifecycleLoggingFragment() {
                     R.id.action_toggle_grid -> {
                         gridMode = !gridMode
                         applyLayoutManager(b.questionList)
+                        true
+                    }
+                    R.id.action_sync -> {
+                        viewModel.sync()
                         true
                     }
                     else -> false
@@ -141,6 +167,7 @@ sealed class QbItem {
 
 class QuestionBankAdapter(
     private val onOverflow: (Question, View) -> Unit,
+    private val onImage: (Question) -> Unit,
 ) : androidx.recyclerview.widget.ListAdapter<QbItem, QuestionBankAdapter.Holder>(Diff()) {
     class Holder(val view: View) : RecyclerView.ViewHolder(view)
     override fun getItemViewType(position: Int): Int = when (getItem(position)) {
@@ -158,13 +185,14 @@ class QuestionBankAdapter(
             }
             is QbItem.Card -> {
                 val q = item.question
-                holder.view.findViewById<android.widget.TextView>(R.id.qbDomain).text = holder.view.context.getString(q.domain.labelRes)
-                holder.view.findViewById<android.widget.TextView>(R.id.qbPrompt).text = q.prompt
-                val chip = holder.view.findViewById<android.widget.TextView>(R.id.qbChip)
-                chip.text = holder.view.context.getString(q.domain.section.labelRes)
-                chip.setBackgroundResource(if (q.domain.section.name == "READING_WRITING") R.drawable.bg_tag_peach else R.drawable.bg_tag_sky)
-                val overflow = holder.view.findViewById<android.widget.ImageButton>(R.id.qbOverflow)
-                overflow.setOnClickListener { onOverflow(q, overflow) }
+                val binding = ItemQuestionBankBinding.bind(holder.view)
+                binding.item = q
+                binding.qbDomain.text = holder.view.context.getString(q.domain.labelRes)
+                binding.qbPrompt.text = q.prompt
+                binding.qbChip.text = holder.view.context.getString(q.domain.section.labelRes)
+                binding.qbChip.setBackgroundResource(if (q.domain.section.name == "READING_WRITING") R.drawable.bg_tag_peach else R.drawable.bg_tag_sky)
+                binding.qbOverflow.setOnClickListener { onOverflow(q, binding.qbOverflow) }
+                binding.qbImage.setOnClickListener { onImage(q) }
             }
         }
     }

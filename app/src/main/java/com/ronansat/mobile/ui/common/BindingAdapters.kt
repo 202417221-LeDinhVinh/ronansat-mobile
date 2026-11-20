@@ -4,6 +4,8 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.databinding.BindingAdapter
+import coil.load
+import coil.transform.RoundedCornersTransformation
 import com.google.android.material.card.MaterialCardView
 import com.ronansat.mobile.R
 import com.ronansat.mobile.domain.model.Section
@@ -66,15 +68,26 @@ object BindingAdapters {
         }
     }
 
+    /**
+     * Loads remote question images with Coil: crossfade, placeholder, error drawable and the
+     * shared small-corner radius.
+     * Syllabus: Ch11 Internet
+     */
     @JvmStatic
     @BindingAdapter("imageUrl")
     fun setImageUrl(view: ImageView, url: String?) {
         if (url.isNullOrBlank()) {
-            view.setImageResource(R.drawable.ic_launcher_foreground)
+            view.setImageResource(R.drawable.ic_image_placeholder)
             view.visibility = View.GONE
-        } else {
-            view.setImageResource(R.drawable.ic_launcher_foreground)
-            view.visibility = View.VISIBLE
+            return
+        }
+        view.visibility = View.VISIBLE
+        val radius = view.context.resources.getDimension(R.dimen.radius_sm)
+        view.load(url) {
+            crossfade(true)
+            placeholder(R.drawable.ic_image_placeholder)
+            error(R.drawable.ic_image_error)
+            transformations(RoundedCornersTransformation(radius))
         }
     }
 

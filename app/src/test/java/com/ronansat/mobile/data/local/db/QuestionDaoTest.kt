@@ -50,24 +50,62 @@ class QuestionDaoTest {
             choices = listOf(com.ronansat.mobile.domain.model.AnswerChoice("A", "Choice A")),
         )
 
+    private suspend fun seed() = dao.insertAll(
+        listOf(
+            question("rw1", Section.READING_WRITING, Domain.INFORMATION_AND_IDEAS),
+            question("rw2", Section.READING_WRITING, Domain.CRAFT_AND_STRUCTURE, Difficulty.HARD),
+            question("m1", Section.MATH, Domain.ALGEBRA, Difficulty.MEDIUM),
+            question("m2", Section.MATH, Domain.ALGEBRA, Difficulty.HARD),
+        ).map { QuestionEntity.fromDomain(it) }
+    )
+
     @Test
-    fun insertCountObserveAndFilter() = runTest {
-        val questions = listOf(
-            question("q1", Section.READING_WRITING, Domain.INFORMATION_AND_IDEAS),
-            question("q2", Section.MATH, Domain.ALGEBRA, Difficulty.HARD),
-        )
-        dao.insertAll(questions.map { QuestionEntity.fromDomain(it) })
+    fun insertAllIncreasesCountAndObserveAllEmitsEveryRow() = runTest {
+        assertEquals(0, dao.count())
+        seed()
+        assertEquals(4, dao.count())
+        val observed = dao.observeAll().first()
+        assertEquals(setOf("rw1", "rw2", "m1", "m2"), observed.map { it.id }.toSet())
+        assertTrue(observed.first().choices?.first()?.label == "A")
+    }
 
-        assertEquals(2, dao.count())
-        assertEquals(2, dao.observeAll().first().size)
-        assertEquals("Prompt q1", dao.observeById("q1").first { it != null }?.prompt)
-        assertEquals(listOf("q2"), dao.getByIds(listOf("q2")).map { it.id })
+    @Test
+    fun filterBySectionAndDifficultyReturnsOnlyMatchingRows() = runTest {
+        seed()
+        val hardMath = dao.filter(Section.MATH.name, emptyList(), 1, Difficulty.HARD.name)
+        assertEquals(listOf("m2"), hardMath.map { it.id })
+        val easyRw = dao.filter(Section.READING_WRITING.name, emptyList(), 1, Difficulty.EASY.name)
+        assertEquals(listOf("rw1"), easyRw.map { it.id })
+    }
 
-        val filtered = dao.filter(Section.MATH.name, emptyList(), 1, Difficulty.HARD.name)
-        assertEquals(listOf("q2"), filtered.map { it.id })
+    @Test
+    fun filterByDomainAndDifficultyCombinesPredicates() = runTest {
+        seed()
+        val algebra = dao.filter(null, listOf(Domain.ALGEBRA.name), 0, null)
+        assertEquals(setOf("m1", "m2"), algebra.map { it.id }.toSet())
+        val hardAlgebra = dao.filter(Section.MATH.name, listOf(Domain.ALGEBRA.name), 0, Difficulty.HARD.name)
+        assertEquals(listOf("m2"), hardAlgebra.map { it.id })
+        assertTrue(dao.filter(null, listOf(Domain.CRAFT_AND_STRUCTURE.name), 0, null).single().id == "rw2")
+    }
 
-        val byDomain = dao.filter(null, listOf(Domain.ALGEBRA.name), 0, null)
-        assertEquals(listOf("q2"), byDomain.map { it.id })
-        assertTrue(byDomain.first().choices?.first()?.label == "A")
+    @Test
+    fun getByIdsReturnsOnlyRequestedRowsInAnyOrder() = runTest {
+        seed()
+        val found = dao.getByIds(listOf("m2", "rw1", "missing"))
+        assertEquals(setOf("m2", "rw1"), found.map { it.id }.toSet())
+        assertEquals(2, found.size)
+        assertTrue(dao.getByIds(listOf("missing")).isEmpty())
+    }
+
+    @Test
+    fun observeByIdEmitsInsertedRowThenReplacement() = runTest {
+        seed()
+        val initial = dao.observeById("rw1").first { it != null }
+        assertEquals("Prompt rw1", initial!!.prompt)
+
+        dao.insertAll(listOf(QuestionEntity.fromDomain(question("rw1", Section.READING_WRITING, Domain.INFORMATION_AND_IDEAS, Difficulty.HARD)).copy(prompt = "Updated prompt")))
+        val updated = dao.observeById("rw1").first { it?.prompt == "Updated prompt" }
+        assertEquals(Difficulty.HARD, updated!!.difficulty)
+        assertEquals(4, dao.count())
     }
 }

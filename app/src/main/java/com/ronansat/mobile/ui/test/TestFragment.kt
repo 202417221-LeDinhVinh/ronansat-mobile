@@ -16,11 +16,17 @@ import com.ronansat.mobile.domain.PracticeFilter
 import com.ronansat.mobile.domain.model.Question
 import com.ronansat.mobile.domain.model.QuestionType
 import androidx.lifecycle.lifecycleScope
+import com.ronansat.mobile.ui.common.BindingAdapters
+import com.ronansat.mobile.ui.common.FullscreenImageDialog
 import com.ronansat.mobile.ui.common.LifecycleLoggingFragment
 import com.ronansat.mobile.util.formatAsTimer
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
+/**
+ * Timed question screen with Coil diagrams that open full screen.
+ * Syllabus: Ch11 Internet
+ */
 class TestFragment : LifecycleLoggingFragment() {
 
     private var binding: FragmentTestBinding? = null
@@ -122,7 +128,9 @@ class TestFragment : LifecycleLoggingFragment() {
             b.passageText.text = q.passage
         }
         if (!q.imageUrl.isNullOrBlank()) {
+            BindingAdapters.setImageUrl(b.questionImage, q.imageUrl)
             b.questionImage.visibility = View.VISIBLE
+            b.questionImage.setOnClickListener { FullscreenImageDialog.show(childFragmentManager, q.imageUrl) }
         } else {
             b.questionImage.visibility = View.GONE
         }
