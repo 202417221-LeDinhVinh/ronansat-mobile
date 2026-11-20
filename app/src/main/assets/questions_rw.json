@@ -1,0 +1,458 @@
+[
+  {
+    "id": "RW-001",
+    "section": "READING_WRITING",
+    "domain": "INFORMATION_AND_IDEAS",
+    "skill": "Central Ideas and Details",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "Lichens are not single organisms. Each lichen is a partnership between a fungus and a photosynthetic partner, usually algae or cyanobacteria. The fungus builds a protective structure and draws minerals from the surface it grows on, while the partner supplies food made from sunlight. Because this partnership tolerates drought and cold, lichens colonize bare rock, tree bark, and arctic tundra. Some species grow only where the air is clean, so scientists use them to monitor pollution.",
+    "prompt": "Which choice best states the main idea of the passage?",
+    "choices": [
+      {"label": "A", "text": "Lichens are single fungi that have adapted to survive in cold and dry places."},
+      {"label": "B", "text": "Lichens are partnerships in which a fungus and a photosynthetic partner each contribute resources."},
+      {"label": "C", "text": "Lichens grow only on bare rock and are the main source of food for arctic animals."},
+      {"label": "D", "text": "Lichens are useful to scientists because they cannot survive in polluted air."}
+    ],
+    "correctAnswer": "B",
+    "explanation": "The passage opens by rejecting the idea that a lichen is one organism and then explains what each partner contributes. Choice B captures that central claim. A contradicts the opening, while C and D exaggerate supporting details.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-002",
+    "section": "READING_WRITING",
+    "domain": "INFORMATION_AND_IDEAS",
+    "skill": "Central Ideas and Details",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "In 1896 the United States Post Office began delivering mail directly to rural homes. Before Rural Free Delivery, farm families had to travel to a distant town to collect letters and newspapers, often waiting days for news. The new service cost little and reached millions of households within a decade. Historians argue that it weakened the isolation of farm life, tying rural communities to national markets and political campaigns. Some small towns, however, lost business as farm families no longer shopped there for supplies.",
+    "prompt": "According to the passage, what was one effect of Rural Free Delivery?",
+    "choices": [
+      {"label": "A", "text": "It reduced the cost of sending mail between cities."},
+      {"label": "B", "text": "It allowed farm families to receive mail at home without traveling to town."},
+      {"label": "C", "text": "It caused the closure of most small-town businesses within a decade."},
+      {"label": "D", "text": "It was first offered in towns that already had daily mail service."}
+    ],
+    "correctAnswer": "B",
+    "explanation": "The passage states that the service delivered mail to rural homes, ending the trip to town. A is not discussed, C overstates a detail about some shops, and D reverses the fact that the service reached rural areas.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-003",
+    "section": "READING_WRITING",
+    "domain": "INFORMATION_AND_IDEAS",
+    "skill": "Command of Evidence",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "The photographer spent six winters recording the same stretch of coastline. Rather than chase dramatic storms, she returned after ordinary snowfalls, noting how ice gathered on fence posts and how the tide rearranged stones. Critics later praised the series for its patience: each frame is quiet, yet the repeated shapes make small changes visible over time.",
+    "prompt": "Which quotation from the passage best supports the claim that the series makes small changes visible over time?",
+    "choices": [
+      {"label": "A", "text": "The photographer spent six winters recording the same stretch of coastline."},
+      {"label": "B", "text": "Rather than chase dramatic storms, she returned after ordinary snowfalls"},
+      {"label": "C", "text": "noting how ice gathered on fence posts and how the tide rearranged stones"},
+      {"label": "D", "text": "Critics later praised the series for its patience"}
+    ],
+    "correctAnswer": "C",
+    "explanation": "Choice C names the accumulated changes, ice and rearranged stones, that the repeated frames reveal. A and B describe the method, and D reports the critics' judgment rather than the evidence.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-004",
+    "section": "READING_WRITING",
+    "domain": "INFORMATION_AND_IDEAS",
+    "skill": "Command of Evidence",
+    "difficulty": "HARD",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "In a field study, researchers watched honeybees that visited either a stable feeder or a feeder that moved each day. At the stable feeder, returning bees performed a steady dance and their nestmates flew straight to the feeder. At the moving feeder, returning bees performed a less consistent dance, and their nestmates searched widely before finding the food. The researchers concluded that the dance carries information about where food is located.",
+    "prompt": "Which finding from the study most directly supports the researchers' conclusion?",
+    "choices": [
+      {"label": "A", "text": "Bees at the stable feeder performed a steady dance."},
+      {"label": "B", "text": "Nestmates of steady dancers flew straight to the feeder, while nestmates of inconsistent dancers searched widely."},
+      {"label": "C", "text": "The moving feeder was relocated every day."},
+      {"label": "D", "text": "Researchers watched bees at two kinds of feeders."}
+    ],
+    "correctAnswer": "B",
+    "explanation": "The conclusion is about what the dance communicates, so the best support links the dance's consistency to the nestmates' success in finding food. B does that directly. A describes only the dance, and C and D are details of the setup.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-005",
+    "section": "READING_WRITING",
+    "domain": "INFORMATION_AND_IDEAS",
+    "skill": "Inferences",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "Mara wiped the counter twice, though it was already clean. \"You can go,\" she told her brother. \"The bus comes at four.\" She did not look at the photograph on the windowsill. When the door closed, she picked it up and turned it face down, then poured the tea she had made for two.",
+    "prompt": "What can reasonably be inferred about Mara's relationship with the person in the photograph?",
+    "choices": [
+      {"label": "A", "text": "She is angry at her brother for leaving."},
+      {"label": "B", "text": "She forgot that her brother was taking the bus."},
+      {"label": "C", "text": "She plans to replace the photograph with a new one."},
+      {"label": "D", "text": "She has been avoiding a painful memory associated with that person."}
+    ],
+    "correctAnswer": "D",
+    "explanation": "Mara avoids looking at the photograph and turns it face down, and she pours tea for two after her brother leaves, which together suggest loss and avoidance. A shifts the emotion to her brother, while B and C are unsupported.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-006",
+    "section": "READING_WRITING",
+    "domain": "INFORMATION_AND_IDEAS",
+    "skill": "Inferences",
+    "difficulty": "HARD",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "In 1787 delegates in Philadelphia argued for months over how states would be represented in the new Congress. Large states wanted representation by population; small states demanded equal votes. The compromise created two chambers: a House based on population and a Senate with two votes per state. Yet the compromise left the question of enslaved people unresolved, counting them as three-fifths of a person for representation while denying them citizenship.",
+    "prompt": "Which inference is most strongly supported by the passage?",
+    "choices": [
+      {"label": "A", "text": "The delegates agreed that enslaved people should eventually gain citizenship."},
+      {"label": "B", "text": "The three-fifths formula was a temporary measure that expired in 1800."},
+      {"label": "C", "text": "Large states refused to accept any role for the Senate."},
+      {"label": "D", "text": "Representation in Congress was settled only by accepting a partial and unequal solution."}
+    ],
+    "correctAnswer": "D",
+    "explanation": "The passage presents a compromise that settled one dispute while leaving a serious contradiction unresolved, which supports D. A and B contradict or invent details, and C is not supported by the text.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-007",
+    "section": "READING_WRITING",
+    "domain": "CRAFT_AND_STRUCTURE",
+    "skill": "Words in Context",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "The old lighthouse had guided ships for a century, but storms had stripped its paint and cracked the lens. Officials debated whether to ______ the structure or let it crumble. In the end, they spent two years repairing the tower, preserving the lens and the keeper's log.",
+    "prompt": "Which choice best completes the passage?",
+    "choices": [
+      {"label": "A", "text": "abandon"},
+      {"label": "B", "text": "demolish"},
+      {"label": "C", "text": "restore"},
+      {"label": "D", "text": "conceal"}
+    ],
+    "correctAnswer": "C",
+    "explanation": "The sentence contrasts the blank with letting the tower crumble, and the final sentence describes repairs, so the blank must mean restore. Abandon and demolish name the rejected option, and conceal does not fit the context.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-008",
+    "section": "READING_WRITING",
+    "domain": "CRAFT_AND_STRUCTURE",
+    "skill": "Words in Context",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "The committee's report was ______: it listed every complaint it had received but offered no evidence that any of them were true. Critics said the document was more a catalogue of rumors than a careful investigation, and they noted that the committee had interviewed no witnesses before publishing its conclusions.",
+    "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {"label": "A", "text": "superficial"},
+      {"label": "B", "text": "thorough"},
+      {"label": "C", "text": "persuasive"},
+      {"label": "D", "text": "confidential"}
+    ],
+    "correctAnswer": "A",
+    "explanation": "The colon introduces an explanation: the report lists complaints without evidence, so the blank must mean shallow or cursory. Superficial fits. Thorough is the opposite, persuasive is a trap based on the number of complaints, and confidential is unrelated.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-009",
+    "section": "READING_WRITING",
+    "domain": "CRAFT_AND_STRUCTURE",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "First, the chemist dissolved the mineral in acid. Next, she heated the solution until crystals formed. Then she filtered the crystals and dried them. Finally, she measured their mass and compared it with the starting sample. Each step removed a different impurity, so the final crystals were nearly pure.",
+    "prompt": "Which choice best describes the organization of the passage?",
+    "choices": [
+      {"label": "A", "text": "A problem is introduced and a series of attempted solutions is evaluated."},
+      {"label": "B", "text": "A claim is stated and then contradicted by evidence."},
+      {"label": "C", "text": "Two methods are compared and one is recommended."},
+      {"label": "D", "text": "A process is presented in chronological order."}
+    ],
+    "correctAnswer": "D",
+    "explanation": "The passage is built from sequence words, First, Next, Then, and Finally, which mark the steps of a procedure. No problem, comparison, or contradiction is developed, so the other choices do not fit.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-010",
+    "section": "READING_WRITING",
+    "domain": "CRAFT_AND_STRUCTURE",
+    "skill": "Text Structure and Purpose",
+    "difficulty": "HARD",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "Although the treaty is often credited with ending the war, its terms left the main dispute unresolved. It restored trade routes and returned prisoners, yet it set no border between the two kingdoms and named no penalties for future attacks. Within a generation, both sides had rearmed. Historians now read the document less as a peace than as a pause.",
+    "prompt": "The primary purpose of the passage is to:",
+    "choices": [
+      {"label": "A", "text": "argue that the treaty caused the later fighting."},
+      {"label": "B", "text": "correct a common view of the treaty's significance."},
+      {"label": "C", "text": "describe the terms of a little-known treaty."},
+      {"label": "D", "text": "explain how trade routes influenced diplomatic negotiations."}
+    ],
+    "correctAnswer": "B",
+    "explanation": "The opening Although signals a contrast with the common credit given to the treaty, and the final sentence reframes it as a pause. B captures that purpose. A overstates causation, and C and D stay on details.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-011",
+    "section": "READING_WRITING",
+    "domain": "CRAFT_AND_STRUCTURE",
+    "skill": "Cross-Text Connections",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "Text 1: In a 2019 survey, 61 percent of residents said the new light rail had shortened their commute, and traffic on the parallel highway fell by nine percent in the first year. Businesses near the stations reported higher foot traffic, though some shops on the old commercial street closed.\n\nText 2: A 2021 study tracked the same city and found that average commute times had risen again, nearly to pre-rail levels, as population growth added cars to the road. The authors concluded that the rail line had eased congestion only temporarily.",
+    "prompt": "Which choice best describes the relationship between the two texts?",
+    "choices": [
+      {"label": "A", "text": "Text 2 confirms the findings reported in Text 1."},
+      {"label": "B", "text": "Text 2 proposes a method to solve a problem described in Text 1."},
+      {"label": "C", "text": "Text 2 updates and qualifies the earlier results in Text 1."},
+      {"label": "D", "text": "Text 2 disputes the survey methods used in Text 1."}
+    ],
+    "correctAnswer": "C",
+    "explanation": "Text 2 revisits the same city later and reports that the early gains faded, so it both updates and limits Text 1. A is the opposite, B introduces an unsupported proposal, and D misreads the later study as a critique of methods.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-012",
+    "section": "READING_WRITING",
+    "domain": "CRAFT_AND_STRUCTURE",
+    "skill": "Cross-Text Connections",
+    "difficulty": "HARD",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "Text 1: The novelist's early stories were praised for their precise descriptions of harbor life. Reviewers called her style patient and noted how she recorded the weather, the tides, and the price of fish with equal care.\n\nText 2: In a late interview, the novelist admitted she had invented most of those details. \"I grew up inland,\" she said. \"I never saw the sea until I was twenty. I wrote what readers expected a harbor to be, and they believed me.\"",
+    "prompt": "The two texts together most directly suggest that the novelist's early reputation rested on which of the following?",
+    "choices": [
+      {"label": "A", "text": "technical knowledge of fishing that she later admitted was incomplete"},
+      {"label": "B", "text": "a regional style that influenced other writers of harbor fiction"},
+      {"label": "C", "text": "invented details that reviewers accepted as accurate"},
+      {"label": "D", "text": "a late interview that changed how readers judged her later work"}
+    ],
+    "correctAnswer": "C",
+    "explanation": "Text 1 records the praise for precise detail, and Text 2 reveals that the detail was invented and merely matched readers' expectations. C connects the two. A narrows the invention to fishing, B is unsupported, and D reverses the timing.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-013",
+    "section": "READING_WRITING",
+    "domain": "EXPRESSION_OF_IDEAS",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "A student is writing an essay about the benefits of urban trees. Notes:\n- Urban trees shade sidewalks and lower summer temperatures.\n- Tree roots can crack pavement, raising maintenance costs.\n- A city study found that streets with mature trees had fewer heat-related hospital visits.\n- Planting trees costs money, but the study estimated long-term savings.",
+    "prompt": "The student wants to persuade the city council to fund more urban trees. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {"label": "A", "text": "Urban trees provide shade and cooling, though they can also damage pavement."},
+      {"label": "B", "text": "A city study compared streets with mature trees and streets without them."},
+      {"label": "C", "text": "Tree roots often crack pavement, which is expensive for cities to repair."},
+      {"label": "D", "text": "Cities should plant more trees because they reduce heat-related illness and save money over time."}
+    ],
+    "correctAnswer": "D",
+    "explanation": "The goal is persuasion, so the best choice argues for funding more trees using the strongest evidence in the notes. D states a claim the council can act on and supports it with the health finding and the long-term savings. A only summarizes both sides, B reports what the study did without drawing a conclusion, and C argues against planting trees.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-014",
+    "section": "READING_WRITING",
+    "domain": "EXPRESSION_OF_IDEAS",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "A student is researching the history of the transcontinental railroad. Notes:\n- The Central Pacific laid track eastward from California; the Union Pacific laid track westward from Nebraska.\n- Workers faced harsh weather and dangerous terrain.\n- The two lines met at Promontory Summit, Utah, in 1869.\n- The railroad cut cross-country travel from months to about a week.",
+    "prompt": "The student wants to add a sentence that emphasizes the achievement of connecting the two rail lines. Which choice best accomplishes this?",
+    "choices": [
+      {"label": "A", "text": "The Central Pacific and the Union Pacific built toward each other from opposite ends, meeting at Promontory Summit in 1869."},
+      {"label": "B", "text": "Workers on both railroads faced harsh weather and dangerous terrain."},
+      {"label": "C", "text": "Cross-country travel time fell from months to about a week after the railroad was finished."},
+      {"label": "D", "text": "The Union Pacific began laying track westward from Nebraska."}
+    ],
+    "correctAnswer": "A",
+    "explanation": "A names both companies, their opposite starting points, the meeting place, and the date, which directly emphasizes the connection. B is a detail about conditions, C is a later consequence, and D covers only one company.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-015",
+    "section": "READING_WRITING",
+    "domain": "EXPRESSION_OF_IDEAS",
+    "skill": "Rhetorical Synthesis",
+    "difficulty": "HARD",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "A student is writing a report on why some ancient cities were abandoned. Notes:\n- The city of Akrotiri was buried by volcanic ash around 1600 BCE.\n- Its buildings and artwork were preserved under the ash.\n- Archaeologists study Akrotiri to understand daily life in the Bronze Age.\n- Similar preservation occurred at Pompeii, which was buried in 79 CE.",
+    "prompt": "The student wants to conclude the report by explaining why Akrotiri is valuable to archaeologists. Which choice best uses information from the notes?",
+    "choices": [
+      {"label": "A", "text": "Akrotiri was buried by volcanic ash, and the ash preserved buildings and artwork that reveal Bronze Age daily life."},
+      {"label": "B", "text": "Akrotiri and Pompeii were both buried by volcanic eruptions, but Pompeii was buried later."},
+      {"label": "C", "text": "The city of Akrotiri was abandoned around 1600 BCE after a volcanic eruption."},
+      {"label": "D", "text": "Archaeologists prefer studying preserved cities because the work is easier."}
+    ],
+    "correctAnswer": "A",
+    "explanation": "A combines the cause, the preservation, and the reason archaeologists value the site. B is a comparison that ignores the value, C states a fact without the value, and D is an unsupported opinion.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-016",
+    "section": "READING_WRITING",
+    "domain": "EXPRESSION_OF_IDEAS",
+    "skill": "Transitions",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "The library extended its hours during finals week. ______, it added extra study rooms and offered free coffee in the reading room. Students said the changes made it easier to prepare for exams, and attendance doubled compared with the previous semester.",
+    "prompt": "Which choice best completes the passage?",
+    "choices": [
+      {"label": "A", "text": "Nevertheless"},
+      {"label": "B", "text": "In addition"},
+      {"label": "C", "text": "Conversely"},
+      {"label": "D", "text": "Previously"}
+    ],
+    "correctAnswer": "B",
+    "explanation": "The sentence adds another improvement, so an additive transition is needed. In addition fits. Nevertheless and Conversely signal contrast, and Previously signals a time order that the passage does not support.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-017",
+    "section": "READING_WRITING",
+    "domain": "EXPRESSION_OF_IDEAS",
+    "skill": "Transitions",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "The new route shortened the trip by twenty minutes. ______, ridership stayed flat for months, and the transit agency had to reconsider its budget. Only after the agency improved bus frequency and added weekend service did more riders begin to appear.",
+    "prompt": "Which choice best completes the passage?",
+    "choices": [
+      {"label": "A", "text": "Consequently"},
+      {"label": "B", "text": "For example"},
+      {"label": "C", "text": "Similarly"},
+      {"label": "D", "text": "Nevertheless"}
+    ],
+    "correctAnswer": "D",
+    "explanation": "The second sentence contradicts the expectation raised by the shorter trip, so a contrast transition is needed. Nevertheless fits. Consequently would wrongly make the flat ridership a result of the improvement.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-018",
+    "section": "READING_WRITING",
+    "domain": "EXPRESSION_OF_IDEAS",
+    "skill": "Transitions",
+    "difficulty": "HARD",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "Critics of the recycling program argued that sorting waste was too confusing for residents. The city responded by simplifying the labels and posting instructions in three languages. ______, the program's first-year recycling rate exceeded the target, though contamination in the bins remained a problem.",
+    "prompt": "Which choice best completes the passage?",
+    "choices": [
+      {"label": "A", "text": "As a result"},
+      {"label": "B", "text": "By contrast"},
+      {"label": "C", "text": "In the meantime"},
+      {"label": "D", "text": "On the other hand"}
+    ],
+    "correctAnswer": "A",
+    "explanation": "The sentence reports the outcome of the city's changes, so a result transition is needed. As a result fits. By contrast and On the other hand introduce contrast, and In the meantime introduces timing that the passage does not use.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-019",
+    "section": "READING_WRITING",
+    "domain": "STANDARD_ENGLISH_CONVENTIONS",
+    "skill": "Boundaries",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "The storm had been forecast as minor, so most residents stayed home ______ the crew inspecting the bridge found several cracks in its support beams and closed the road until repairs could be made. The work took two weeks, and traffic was detoured through the town center.",
+    "prompt": "Which choice best completes the passage?",
+    "choices": [
+      {"label": "A", "text": ","},
+      {"label": "B", "text": ";"},
+      {"label": "C", "text": "."},
+      {"label": "D", "text": "(no punctuation)"}
+    ],
+    "correctAnswer": "B",
+    "explanation": "The blank marks the boundary between two independent clauses, most residents stayed home and the crew inspecting the bridge found several cracks. A comma would create a comma splice, a period would leave the next sentence starting with a lowercase word, and no punctuation would run the two clauses together. A semicolon correctly separates them.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-020",
+    "section": "READING_WRITING",
+    "domain": "STANDARD_ENGLISH_CONVENTIONS",
+    "skill": "Boundaries",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "The old observatory ______ which had been closed for years, reopened last spring with a new telescope, a small museum, and a public lecture series. Astronomers had raised money for the repairs, and the town council voted to fund the staff.",
+    "prompt": "Which punctuation best completes the passage?",
+    "choices": [
+      {"label": "A", "text": ","},
+      {"label": "B", "text": ";"},
+      {"label": "C", "text": ":"},
+      {"label": "D", "text": "(no punctuation)"}
+    ],
+    "correctAnswer": "A",
+    "explanation": "The clause which had been closed for years is nonrestrictive because the comma after years already sets it off, so a comma is needed before it as well. A semicolon or colon would mark a clause boundary that does not exist, and leaving the blank empty would run the clause into the subject.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-021",
+    "section": "READING_WRITING",
+    "domain": "STANDARD_ENGLISH_CONVENTIONS",
+    "skill": "Boundaries",
+    "difficulty": "HARD",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "The first attempt to climb the ridge failed in a sudden snowstorm that forced the climbers to retreat to base camp ______ the second team waited for clearer weather and reached the summit a week later, where they planted a small flag and recorded the view.",
+    "prompt": "Which choice best completes the passage?",
+    "choices": [
+      {"label": "A", "text": ", however"},
+      {"label": "B", "text": ", however,"},
+      {"label": "C", "text": "; however,"},
+      {"label": "D", "text": "; however"}
+    ],
+    "correctAnswer": "C",
+    "explanation": "Two independent clauses are joined by the conjunctive adverb however, which requires a semicolon before it and a comma after it. C is correct. A and B create a comma splice, and D omits the comma after however.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-022",
+    "section": "READING_WRITING",
+    "domain": "STANDARD_ENGLISH_CONVENTIONS",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "The collection of rare coins ______ displayed in a glass case near the museum's entrance, where visitors can view it before entering the main gallery. The coins were donated by a local family and span four centuries of the region's history.",
+    "prompt": "Which choice best completes the passage?",
+    "choices": [
+      {"label": "A", "text": "are"},
+      {"label": "B", "text": "have been"},
+      {"label": "C", "text": "were"},
+      {"label": "D", "text": "is"}
+    ],
+    "correctAnswer": "D",
+    "explanation": "The subject is the singular collection, not the plural coins, and the surrounding description is in the present tense, so is fits. Are and have been are plural, and were is plural and past tense.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-023",
+    "section": "READING_WRITING",
+    "domain": "STANDARD_ENGLISH_CONVENTIONS",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "When the city council presented the plan to residents, ______ raised concerns about traffic and parking, so the council agreed to study the issue further before voting. A final decision is expected next month after another public meeting open to all residents.",
+    "prompt": "Which choice best completes the passage?",
+    "choices": [
+      {"label": "A", "text": "it"},
+      {"label": "B", "text": "them"},
+      {"label": "C", "text": "they"},
+      {"label": "D", "text": "their"}
+    ],
+    "correctAnswer": "C",
+    "explanation": "The blank is the subject of raised and must refer to the plural residents, so the plural subject pronoun they is needed. It is singular, and them and their are object and possessive forms that cannot serve as the subject.",
+    "imageUrl": null
+  },
+  {
+    "id": "RW-024",
+    "section": "READING_WRITING",
+    "domain": "STANDARD_ENGLISH_CONVENTIONS",
+    "skill": "Form, Structure, and Sense",
+    "difficulty": "HARD",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "The guide explained how to identify the tree by its bark, where to find it in the valley, and ______. Visitors took notes, asked questions, and photographed the trail as they walked through the quiet forest along the river during the morning tour.",
+    "prompt": "Which choice best completes the passage?",
+    "choices": [
+      {"label": "A", "text": "how to recognize its leaves in autumn"},
+      {"label": "B", "text": "the color of its leaves in autumn"},
+      {"label": "C", "text": "why its leaves change color in autumn"},
+      {"label": "D", "text": "its leaf color in autumn"}
+    ],
+    "correctAnswer": "A",
+    "explanation": "The sentence lists three parallel noun clauses introduced by wh-words followed by infinitives: how to identify and where to find, so how to recognize matches. B and D are noun phrases, and C breaks the infinitive pattern with a finite clause.",
+    "imageUrl": null
+  }
+]
