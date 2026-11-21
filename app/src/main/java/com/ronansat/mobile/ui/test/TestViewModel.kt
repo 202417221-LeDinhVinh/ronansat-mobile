@@ -50,6 +50,15 @@ class TestViewModel(
     private val _flags = MutableLiveData(restoreFlags())
     val flags: LiveData<Set<String>> = _flags
 
+    /**
+     * Remaining countdown seconds, owned by the ViewModel so rotation does not restart the test.
+     * Syllabus: Ch7 Lifecycles / SavedStateHandle
+     */
+    val remainingSeconds: LiveData<Int> = savedStateHandle.getLiveData(
+        KEY_REMAINING_SECONDS,
+        if (timed) PracticeFilter.timeLimitSeconds(questions) else 0,
+    )
+
     val studentResponse = MutableLiveData<String>("")
 
     private val _navigateToResult = MutableLiveData<Event<Long>>()
@@ -106,6 +115,11 @@ class TestViewModel(
             _answers.value = map
             saveState()
         }
+    }
+
+    /** Persists the latest timer reading so a recreated screen resumes from it. */
+    fun onTimerTick(remaining: Int) {
+        savedStateHandle[KEY_REMAINING_SECONDS] = remaining.coerceAtLeast(0)
     }
 
     // for multiple choice selection
@@ -169,5 +183,6 @@ class TestViewModel(
         private const val KEY_ANSWER_KEYS = "answer_keys"
         private const val KEY_ANSWER_VALUES = "answer_values"
         private const val KEY_FLAGS = "flags"
+        const val KEY_REMAINING_SECONDS = "remaining_seconds"
     }
 }

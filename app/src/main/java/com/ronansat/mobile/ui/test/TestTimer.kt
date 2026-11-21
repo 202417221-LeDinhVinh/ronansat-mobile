@@ -15,12 +15,13 @@ class TestTimer(
     private val totalSeconds: Int,
     private val onTick: (Int) -> Unit = {},
     private val onFinish: () -> Unit = {},
+    private val initialSeconds: Int = totalSeconds,
 ) : DefaultLifecycleObserver {
 
     constructor(totalSeconds: Int, onFinish: () -> Unit) : this(totalSeconds, {}, onFinish)
 
     /** Seconds remaining on the countdown. */
-    var remainingSeconds: Int = totalSeconds
+    var remainingSeconds: Int = initialSeconds
         private set
 
     /** True while the countdown is actively running. */
@@ -34,7 +35,6 @@ class TestTimer(
     override fun onStart(owner: LifecycleOwner) {
         if (!started) {
             started = true
-            remainingSeconds = totalSeconds
         }
         resume()
         AppLogger.d("TestTimer.onStart remaining=$remainingSeconds")
@@ -49,7 +49,6 @@ class TestTimer(
     fun start() {
         if (started) return
         started = true
-        remainingSeconds = totalSeconds
         resume()
     }
 
@@ -71,7 +70,7 @@ class TestTimer(
     fun cancel() {
         pause()
         started = false
-        remainingSeconds = totalSeconds
+        remainingSeconds = initialSeconds
     }
 
     private fun scheduleTick() {

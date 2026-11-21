@@ -2,6 +2,7 @@ package com.ronansat.mobile.ui.test
 
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.testing.TestLifecycleOwner
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,5 +42,36 @@ class TestTimerTest {
         owner.lifecycle.handleLifecycleEvent(Lifecycle.Event.ON_START)
         shadowOf(android.os.Looper.getMainLooper()).idleFor(1, TimeUnit.SECONDS)
         assertTrue(ticks.isNotEmpty())
+    }
+
+    @Test
+    fun startsFromInitialSeconds() {
+        val owner = TestLifecycleOwner()
+        val ticks = mutableListOf<Int>()
+        val timer = TestTimer(
+            totalSeconds = 100,
+            onTick = { ticks += it },
+            onFinish = {},
+            initialSeconds = 30,
+        )
+        owner.lifecycle.addObserver(timer)
+        owner.lifecycle.handleLifecycleEvent(Lifecycle.Event.ON_START)
+        assertEquals(30, timer.remainingSeconds)
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(1, TimeUnit.SECONDS)
+        assertEquals(29, ticks.first())
+        assertEquals(29, timer.remainingSeconds)
+    }
+
+    @Test
+    fun onStartAfterStopDoesNotResetTheCountdown() {
+        val owner = TestLifecycleOwner()
+        val timer = TestTimer(totalSeconds = 100, initialSeconds = 30)
+        owner.lifecycle.addObserver(timer)
+        owner.lifecycle.handleLifecycleEvent(Lifecycle.Event.ON_START)
+        shadowOf(android.os.Looper.getMainLooper()).idleFor(1, TimeUnit.SECONDS)
+        val remainingAfterStop = timer.remainingSeconds
+        owner.lifecycle.handleLifecycleEvent(Lifecycle.Event.ON_STOP)
+        owner.lifecycle.handleLifecycleEvent(Lifecycle.Event.ON_START)
+        assertEquals(remainingAfterStop, timer.remainingSeconds)
     }
 }

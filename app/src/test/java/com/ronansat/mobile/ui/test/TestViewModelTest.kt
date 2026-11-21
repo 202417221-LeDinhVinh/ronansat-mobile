@@ -6,6 +6,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.ronansat.mobile.data.local.db.RonanSatDatabase
 import com.ronansat.mobile.data.repository.AttemptRepository
+import com.ronansat.mobile.domain.PracticeFilter
 import com.ronansat.mobile.domain.model.AnswerChoice
 import com.ronansat.mobile.domain.model.Difficulty
 import com.ronansat.mobile.domain.model.Domain
@@ -148,6 +149,42 @@ class TestViewModelTest {
         assertEquals(1, vm.currentIndex.value)
         assertEquals("B", vm.answers.value!!["q2"])
         assertEquals(setOf("q2"), vm.flags.value)
+    }
+
+    @Test
+    fun timedTestStartsWithTheFullTimeLimit() = runTest {
+        val state = SavedStateHandle(
+            mapOf(
+                "sectionName" to "MATH",
+                "questionCount" to 3,
+                "timed" to true,
+            )
+        )
+        val vm = TestViewModel(state, questions(), repository)
+        assertEquals(3 * PracticeFilter.SECONDS_PER_MATH_QUESTION, vm.remainingSeconds.value)
+    }
+
+    @Test
+    fun remainingSecondsAreRestoredFromSavedStateHandle() = runTest {
+        val state = SavedStateHandle(
+            mapOf(
+                "sectionName" to "MATH",
+                "questionCount" to 3,
+                "timed" to true,
+                TestViewModel.KEY_REMAINING_SECONDS to 42,
+            )
+        )
+        val vm = TestViewModel(state, questions(), repository)
+        assertEquals(42, vm.remainingSeconds.value)
+    }
+
+    @Test
+    fun onTimerTickUpdatesRemainingSecondsInSavedStateHandle() = runTest {
+        val state = handle()
+        val vm = TestViewModel(state, questions(), repository)
+        vm.onTimerTick(17)
+        assertEquals(17, vm.remainingSeconds.value)
+        assertEquals(17, state.get<Int>(TestViewModel.KEY_REMAINING_SECONDS))
     }
 
     @Test

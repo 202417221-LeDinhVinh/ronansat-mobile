@@ -46,6 +46,21 @@ class TestFragment : LifecycleLoggingFragment() {
     }
 
     private var timer: TestTimer? = null
+    private var hasFinished = false
+
+    private fun finishOnce() {
+        if (hasFinished) return
+        hasFinished = true
+        viewModel.finish()
+    }
+
+    private fun renderTimer(remaining: Int) {
+        val b = binding ?: return
+        b.timerText.text = remaining.toLong().formatAsTimer()
+        b.timerText.setTextColor(
+            resources.getColor(if (remaining < 60) R.color.danger else R.color.ink, null)
+        )
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -66,18 +81,23 @@ class TestFragment : LifecycleLoggingFragment() {
         val questions = viewModel.questions
 
         if (args.timed && timer == null) {
+            val total = PracticeFilter.timeLimitSeconds(questions)
+            val initial = viewModel.remainingSeconds.value ?: total
             timer = TestTimer(
-                PracticeFilter.timeLimitSeconds(questions),
-                onTick = { remaining ->
-                    binding?.timerText?.text = remaining.toLong().formatAsTimer()
-                    binding?.timerText?.setTextColor(
-                        resources.getColor(if (remaining < 60) R.color.danger else R.color.ink, null)
-                    )
-                },
-                onFinish = { viewModel.finish() },
+                totalSeconds = total,
+                onTick = { remaining -> viewModel.onTimerTick(remaining) },
+                onFinish = { finishOnce() },
+                initialSeconds = initial,
             )
             viewLifecycleOwner.lifecycle.addObserver(timer!!)
-            binding?.timerText?.text = timer?.remainingSeconds?.toLong()?.formatAsTimer()
+            renderTimer(initial)
+        }
+
+        if (args.timed) {
+            viewModel.remainingSeconds.observe(viewLifecycleOwner) { remaining ->
+                renderTimer(remaining)
+                if (remaining <= 0) finishOnce()
+            }
         }
 
         b.buttonBack.setOnClickListener { viewModel.previous(); render() }
@@ -221,7 +241,7 @@ class TestFragment : LifecycleLoggingFragment() {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.test_submit_title)
             .setMessage(message)
-            .setPositiveButton(R.string.test_finish) { _, _ -> viewModel.finish() }
+            .setPositiveButton(R.string.test_finish) { _, _ -> finishOnce() }
             .setNegativeButton(R.string.common_cancel, null)
             .show()
     }
