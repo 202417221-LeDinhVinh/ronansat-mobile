@@ -1,4 +1,9 @@
-# RonanSAT Mobile
+﻿# RonanSAT Mobile
+
+> **Full learning documentation:** start at [`docs/README.md`](docs/README.md) (25 documents covering
+> every syllabus chapter, every screen, every file and every test, plus a presentation guide, a
+> 98-question Q&A bank and a Vietnamese study guide in [`docs/vi/HUONG-DAN-HOC.md`](docs/vi/HUONG-DAN-HOC.md)).
+> Verify the docs against the code with `powershell -File tools\check-docs.ps1`.
 
 A native Android SAT practice app built for **IT4785E Mobile Programming**. It is the mobile
 companion to the RonanSAT web platform: 48 original SAT-style questions across the eight public
