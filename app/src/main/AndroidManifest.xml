@@ -7,7 +7,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- Syllabus Ch11: POST_NOTIFICATIONS is a dangerous (runtime) permission on API 33+.
-         SettingsFragment requests it with registerForActivityResult(RequestPermission()). -->
+         SettingsScreen requests it with rememberLauncherForActivityResult(RequestPermission()). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
@@ -19,29 +19,18 @@
         android:theme="@style/Theme.RonanSat"
         android:supportsRtl="true">
 
-        <!-- Syllabus Ch4: launcher activity entry point -->
+        <!-- Syllabus Ch6: the single activity. Launcher entry point plus the
+             ronansat://practice deep link handled by the practice setup route. -->
         <activity
-            android:name=".ui.splash.SplashActivity"
+            android:name=".ui.MainActivity"
             android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.RonanSat">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".ui.login.LoginActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.RonanSat" />
-
-        <activity
-            android:name=".ui.MainActivity"
-            android:exported="true"
-            android:launchMode="singleTop"
-            android:theme="@style/Theme.RonanSat">
-            <nav-graph android:value="@navigation/nav_graph" />
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -49,11 +38,5 @@
                 <data android:scheme="ronansat" android:host="practice" />
             </intent-filter>
         </activity>
-
-        <activity
-            android:name=".ui.about.AboutActivity"
-            android:exported="false"
-            android:parentActivityName=".ui.MainActivity"
-            android:theme="@style/Theme.RonanSat" />
     </application>
 </manifest>

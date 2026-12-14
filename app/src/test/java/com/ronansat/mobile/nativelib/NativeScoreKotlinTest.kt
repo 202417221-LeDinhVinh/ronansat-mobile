@@ -11,7 +11,7 @@ import org.robolectric.annotation.Config
 /**
  * JVM unit tests cannot load the device-specific .so built by CMake, so these exercise the Kotlin
  * reference implementations that mirror every JNI function. The native path itself is compiled for
- * all three ABIs by assembleDebug and displayed by NativeLabFragment on a device.
+ * all three ABIs by assembleDebug and displayed by the native lab screen on a device.
  * Syllabus: Ch12 NDK/JNI
  */
 @RunWith(RobolectricTestRunner::class)

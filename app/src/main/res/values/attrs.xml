@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <declare-styleable name="ScoreRingView">
-        <attr name="ringStrokeWidth" format="dimension" />
-        <attr name="ringTrackColor" format="color" />
-        <attr name="ringProgressColor" format="color" />
-        <attr name="ringTextColor" format="color" />
-    </declare-styleable>
-</resources>

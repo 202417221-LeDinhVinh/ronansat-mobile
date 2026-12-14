@@ -1,17 +1,25 @@
 package com.ronansat.mobile.ui.result
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ronansat.mobile.AppContainer
 import com.ronansat.mobile.domain.model.Question
 import com.ronansat.mobile.domain.scoring.ScoreCalculator
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
- * Result screen ViewModel.
+ * Result screen ViewModel. Loads the saved attempt once and publishes the prepared list as a
+ * [ResultUiState]; a missing attempt is reported as a one-shot [ResultEvent].
+ *
+ * Syllabus: Ch7 Unidirectional Data Flow with StateFlow
  * Syllabus: Ch8 UI architecture
  */
 class ResultViewModel(
@@ -19,18 +27,34 @@ class ResultViewModel(
     private val savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
-    private val _items = MutableLiveData<List<ResultListItem>>(emptyList())
-    val items: LiveData<List<ResultListItem>> = _items
-
     private val attemptId: Long = savedStateHandle.get<Long>("attemptId") ?: 0L
+
+    private val _uiState = MutableStateFlow(ResultUiState())
+
+    /** Single source of truth for the result screen. */
+    val uiState: StateFlow<ResultUiState> = _uiState.asStateFlow()
+
+    private val _events = Channel<ResultEvent>(Channel.BUFFERED)
+
+    /** One-shot effects collected by the screen. */
+    val events: Flow<ResultEvent> = _events.receiveAsFlow()
 
     init {
         viewModelScope.launch {
             val attempt = container.attemptRepository.getById(attemptId)
-            if (attempt != null) {
+            if (attempt == null) {
+                _uiState.update { it.copy(isLoading = false, hasError = true) }
+                _events.trySend(ResultEvent.AttemptNotFound)
+            } else {
                 val questions = container.questions.filter { it.id in attempt.questionIds }
                 val report = ScoreCalculator.score(questions, attempt.answers)
-                _items.value = buildItems(report, questions, attempt.answers)
+                _uiState.update {
+                    it.copy(
+                        items = buildItems(report, questions, attempt.answers),
+                        isLoading = false,
+                        hasError = false,
+                    )
+                }
             }
         }
     }

@@ -1,19 +1,30 @@
 package com.ronansat.mobile.ui.test
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ronansat.mobile.data.repository.AttemptRepository
 import com.ronansat.mobile.domain.PracticeFilter
 import com.ronansat.mobile.domain.model.Question
-import com.ronansat.mobile.domain.scoring.ScoreCalculator
-import com.ronansat.mobile.ui.common.Event
-import com.ronansat.mobile.data.repository.AttemptRepository
+import com.ronansat.mobile.domain.model.QuestionType
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
- * Test screen ViewModel.
+ * Test screen ViewModel. Exposes one immutable [TestUiState] and one channel of one-shot
+ * [TestEvent]s so navigation happens exactly once and survives configuration changes.
+ *
+ * The countdown and active answers are kept in [SavedStateHandle]: rotation or process death
+ * restores the same question, answers and remaining seconds.
+ *
+ * Syllabus: Ch7 Unidirectional Data Flow with StateFlow
+ * Syllabus: Ch7 Lifecycles / SavedStateHandle
  * Syllabus: Ch8 UI architecture
  */
 class TestViewModel(
@@ -23,17 +34,30 @@ class TestViewModel(
 ) : ViewModel() {
 
     private val sectionName: String? = savedStateHandle.get("sectionName")
-    private val domainNames: Array<String>? = savedStateHandle.get<Array<String>>("domainNames")
+    // Navigation-compose passes arrays as comma-separated strings; Safe Args tests use real arrays.
+    private val domainNames: List<String> = savedStateHandle.get<Array<String>>("domainNames")?.toList()
+        ?: savedStateHandle.get<String>("domainNames")?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() }
+        ?: emptyList()
     private val difficultyName: String? = savedStateHandle.get("difficultyName")
     private val questionCount: Int = savedStateHandle.get<Int>("questionCount") ?: 10
     private val timed: Boolean = savedStateHandle.get<Boolean>("timed") ?: false
 
     val questions: List<Question> = run {
-        val section = if (sectionName == "BOTH" || sectionName == null) null else runCatching { com.ronansat.mobile.domain.model.Section.valueOf(sectionName!!) }.getOrNull()
-        val domains = domainNames?.mapNotNull { runCatching { com.ronansat.mobile.domain.model.Domain.valueOf(it) }.getOrNull() }?.toSet() ?: emptySet()
-        val difficulty = difficultyName?.let { runCatching { com.ronansat.mobile.domain.model.Difficulty.valueOf(it) }.getOrNull() }
-        val ids = savedStateHandle.get<Array<String>>("questionIds")
-        if (ids != null && ids.isNotEmpty()) {
+        val section = if (sectionName == "BOTH" || sectionName == null) {
+            null
+        } else {
+            runCatching { com.ronansat.mobile.domain.model.Section.valueOf(sectionName!!) }.getOrNull()
+        }
+        val domains = domainNames
+            .mapNotNull { runCatching { com.ronansat.mobile.domain.model.Domain.valueOf(it) }.getOrNull() }
+            .toSet()
+        val difficulty = difficultyName?.let {
+            runCatching { com.ronansat.mobile.domain.model.Difficulty.valueOf(it) }.getOrNull()
+        }
+        val ids: List<String> = savedStateHandle.get<Array<String>>("questionIds")?.toList()
+            ?: savedStateHandle.get<String>("questionIds")?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() }
+            ?: emptyList()
+        if (ids.isNotEmpty()) {
             allQuestions.filter { it.id in ids.toSet() }
         } else {
             val filtered = PracticeFilter.filter(allQuestions, section, domains, difficulty, questionCount)
@@ -41,130 +65,135 @@ class TestViewModel(
         }
     }
 
-    private val _currentIndex = MutableLiveData(restoreIndex())
-    val currentIndex: LiveData<Int> = _currentIndex
+    private val initialRemainingSeconds: Int =
+        savedStateHandle.get<Int>(KEY_REMAINING_SECONDS)
+            ?: if (timed) PracticeFilter.timeLimitSeconds(questions) else 0
 
-    private val _answers = MutableLiveData(restoreAnswers())
-    val answers: LiveData<Map<String, String>> = _answers
-
-    private val _flags = MutableLiveData(restoreFlags())
-    val flags: LiveData<Set<String>> = _flags
-
-    /**
-     * Remaining countdown seconds, owned by the ViewModel so rotation does not restart the test.
-     * Syllabus: Ch7 Lifecycles / SavedStateHandle
-     */
-    val remainingSeconds: LiveData<Int> = savedStateHandle.getLiveData(
-        KEY_REMAINING_SECONDS,
-        if (timed) PracticeFilter.timeLimitSeconds(questions) else 0,
+    private val _uiState = MutableStateFlow(
+        TestUiState(
+            questions = questions,
+            currentIndex = restoreIndex(),
+            answers = restoreAnswers(),
+            flags = restoreFlags(),
+            remainingSeconds = initialRemainingSeconds,
+        ).withSyncedStudentResponse(),
     )
 
-    val studentResponse = MutableLiveData<String>("")
+    /** Single source of truth for the test screen. */
+    val uiState: StateFlow<TestUiState> = _uiState.asStateFlow()
 
-    private val _navigateToResult = MutableLiveData<Event<Long>>()
-    val navigateToResult: LiveData<Event<Long>> = _navigateToResult
+    private val _events = Channel<TestEvent>(Channel.BUFFERED)
 
-    init {
-        syncStudentResponse()
-    }
+    /** One-shot navigation effects collected by the screen. */
+    val events: Flow<TestEvent> = _events.receiveAsFlow()
 
     val currentQuestion: Question?
-        get() = questions.getOrNull(_currentIndex.value ?: 0)
+        get() = _uiState.value.currentQuestion
 
     fun setCurrentIndex(index: Int) {
-        persistCurrentResponse()
-        _currentIndex.value = index.coerceIn(0, (questions.size - 1).coerceAtLeast(0))
-        syncStudentResponse()
+        _uiState.update { state ->
+            val persisted = state.withPersistedAnswer()
+            val target = index.coerceIn(0, (persisted.questions.size - 1).coerceAtLeast(0))
+            persisted.copy(currentIndex = target).withSyncedStudentResponse()
+        }
         saveState()
     }
 
     fun next() {
-        persistCurrentResponse()
-        val cur = _currentIndex.value ?: 0
-        if (cur < questions.lastIndex) {
-            _currentIndex.value = cur + 1
-            syncStudentResponse()
-            saveState()
+        _uiState.update { state ->
+            val persisted = state.withPersistedAnswer()
+            val target = (persisted.currentIndex + 1)
+                .coerceAtMost((persisted.questions.size - 1).coerceAtLeast(0))
+            persisted.copy(currentIndex = target).withSyncedStudentResponse()
         }
+        saveState()
     }
 
     fun previous() {
-        persistCurrentResponse()
-        val cur = _currentIndex.value ?: 0
-        if (cur > 0) {
-            _currentIndex.value = cur - 1
-            syncStudentResponse()
-            saveState()
+        _uiState.update { state ->
+            val persisted = state.withPersistedAnswer()
+            val target = (persisted.currentIndex - 1).coerceAtLeast(0)
+            persisted.copy(currentIndex = target).withSyncedStudentResponse()
         }
+        saveState()
     }
 
     fun toggleFlag() {
-        val q = currentQuestion ?: return
-        val set = (_flags.value ?: emptySet()).toMutableSet()
-        if (set.contains(q.id)) set.remove(q.id) else set.add(q.id)
-        _flags.value = set
+        _uiState.update { state ->
+            val question = state.currentQuestion ?: return@update state
+            val flags = if (question.id in state.flags) {
+                state.flags - question.id
+            } else {
+                state.flags + question.id
+            }
+            state.copy(flags = flags)
+        }
         saveState()
     }
 
     fun setStudentResponse(value: String) {
-        studentResponse.value = value
-        val q = currentQuestion ?: return
-        if (q.type == com.ronansat.mobile.domain.model.QuestionType.STUDENT_RESPONSE) {
-            val map = (_answers.value ?: emptyMap()).toMutableMap()
-            map[q.id] = value
-            _answers.value = map
-            saveState()
+        _uiState.update { state ->
+            val question = state.currentQuestion
+            if (question != null && question.type == QuestionType.STUDENT_RESPONSE) {
+                state.copy(
+                    studentResponse = value,
+                    answers = state.answers + (question.id to value),
+                )
+            } else {
+                state.copy(studentResponse = value)
+            }
         }
+        saveState()
     }
 
     /** Persists the latest timer reading so a recreated screen resumes from it. */
     fun onTimerTick(remaining: Int) {
-        savedStateHandle[KEY_REMAINING_SECONDS] = remaining.coerceAtLeast(0)
+        val safeRemaining = remaining.coerceAtLeast(0)
+        savedStateHandle[KEY_REMAINING_SECONDS] = safeRemaining
+        _uiState.update { it.copy(remainingSeconds = safeRemaining) }
     }
 
-    // for multiple choice selection
+    /** Stores the selected multiple-choice label for the current question. */
     fun selectChoice(label: String) {
-        val q = currentQuestion ?: return
-        val map = (_answers.value ?: emptyMap()).toMutableMap()
-        map[q.id] = label
-        _answers.value = map
+        _uiState.update { state ->
+            val question = state.currentQuestion ?: return@update state
+            state.copy(answers = state.answers + (question.id to label))
+        }
         saveState()
     }
 
     fun finish() {
-        persistCurrentResponse()
+        val snapshot = _uiState.value.withPersistedAnswer()
+        _uiState.value = snapshot
         viewModelScope.launch {
+            _uiState.update { it.copy(isSubmitting = true) }
             val id = attemptRepository.saveAttempt(
                 questions = questions,
-                answers = _answers.value ?: emptyMap(),
-                flags = _flags.value ?: emptySet(),
+                answers = snapshot.answers,
+                flags = snapshot.flags,
                 startedAt = savedStateHandle.get<Long>("startedAt") ?: System.currentTimeMillis(),
                 finishedAt = System.currentTimeMillis(),
             )
-            _navigateToResult.value = Event(id)
+            _uiState.update { it.copy(isSubmitting = false) }
+            _events.trySend(TestEvent.NavigateToResult(id))
         }
     }
 
-    private fun persistCurrentResponse() {
-        val q = currentQuestion ?: return
-        if (q.type == com.ronansat.mobile.domain.model.QuestionType.STUDENT_RESPONSE) {
-            val value = studentResponse.value.orEmpty()
-            val map = (_answers.value ?: emptyMap()).toMutableMap()
-            map[q.id] = value
-            _answers.value = map
-        }
+    private fun TestUiState.withPersistedAnswer(): TestUiState {
+        val question = currentQuestion ?: return this
+        if (question.type != QuestionType.STUDENT_RESPONSE) return this
+        return copy(answers = answers + (question.id to studentResponse))
     }
 
-    private fun syncStudentResponse() {
-        val q = currentQuestion ?: return
-        studentResponse.value = (_answers.value ?: emptyMap())[q.id].orEmpty()
-    }
+    private fun TestUiState.withSyncedStudentResponse(): TestUiState =
+        copy(studentResponse = answers[currentQuestion?.id].orEmpty())
 
     private fun saveState() {
-        savedStateHandle[KEY_INDEX] = _currentIndex.value ?: 0
-        savedStateHandle[KEY_ANSWER_KEYS] = ArrayList((_answers.value ?: emptyMap()).keys)
-        savedStateHandle[KEY_ANSWER_VALUES] = ArrayList((_answers.value ?: emptyMap()).values)
-        savedStateHandle[KEY_FLAGS] = ArrayList(_flags.value ?: emptySet())
+        val state = _uiState.value
+        savedStateHandle[KEY_INDEX] = state.currentIndex
+        savedStateHandle[KEY_ANSWER_KEYS] = ArrayList(state.answers.keys)
+        savedStateHandle[KEY_ANSWER_VALUES] = ArrayList(state.answers.values)
+        savedStateHandle[KEY_FLAGS] = ArrayList(state.flags)
     }
 
     private fun restoreIndex(): Int = savedStateHandle.get<Int>(KEY_INDEX) ?: 0

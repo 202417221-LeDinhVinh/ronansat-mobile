@@ -24,14 +24,23 @@ class RonanSatViewModelFactory(
             com.ronansat.mobile.ui.home.HomeViewModel::class.java ->
                 com.ronansat.mobile.ui.home.HomeViewModel(app) as T
             com.ronansat.mobile.ui.practice.PracticeSetupViewModel::class.java ->
-                com.ronansat.mobile.ui.practice.PracticeSetupViewModel(app) as T
-            // ResultViewModel created directly in ResultFragment with attempt id.
+                com.ronansat.mobile.ui.practice.PracticeSetupViewModel(app.questions) as T
+            com.ronansat.mobile.ui.test.TestViewModel::class.java ->
+                com.ronansat.mobile.ui.test.TestViewModel(
+                    extras.createSavedStateHandle(),
+                    app.questions,
+                    app.attemptRepository,
+                ) as T
+            com.ronansat.mobile.ui.result.ResultViewModel::class.java ->
+                com.ronansat.mobile.ui.result.ResultViewModel(app, extras.createSavedStateHandle()) as T
             com.ronansat.mobile.ui.history.HistoryViewModel::class.java ->
                 com.ronansat.mobile.ui.history.HistoryViewModel(app) as T
             com.ronansat.mobile.ui.errorlog.ErrorLogViewModel::class.java ->
                 com.ronansat.mobile.ui.errorlog.ErrorLogViewModel(app) as T
             com.ronansat.mobile.ui.questionbank.QuestionBankViewModel::class.java ->
                 com.ronansat.mobile.ui.questionbank.QuestionBankViewModel(app) as T
+            com.ronansat.mobile.ui.liveroom.LiveRoomViewModel::class.java ->
+                com.ronansat.mobile.ui.liveroom.LiveRoomViewModel(app) as T
             com.ronansat.mobile.ui.settings.SettingsViewModel::class.java ->
                 com.ronansat.mobile.ui.settings.SettingsViewModel(app) as T
             com.ronansat.mobile.ui.login.LoginViewModel::class.java ->

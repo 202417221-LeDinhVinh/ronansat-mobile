@@ -1,6 +1,5 @@
 package com.ronansat.mobile.ui.test
 
-import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.lifecycle.SavedStateHandle
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -15,6 +14,8 @@ import com.ronansat.mobile.domain.model.QuestionType
 import com.ronansat.mobile.domain.model.Section
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
@@ -25,18 +26,20 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
-import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
+/**
+ * Verifies the single [TestUiState] source of truth and the one-shot [TestEvent] channel.
+ *
+ * Syllabus: Ch7 Unidirectional Data Flow with StateFlow
+ */
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class TestViewModelTest {
-
-    @get:Rule val instantTaskExecutorRule = InstantTaskExecutorRule()
 
     private lateinit var db: RonanSatDatabase
     private lateinit var repository: FakeAttemptRepository
@@ -56,7 +59,6 @@ class TestViewModelTest {
 
     @Before
     fun setUp() {
-        Dispatchers.setMain(StandardTestDispatcher())
         db = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), RonanSatDatabase::class.java)
             .allowMainThreadQueries()
             .build()
@@ -83,61 +85,82 @@ class TestViewModelTest {
 
     @Test
     fun selectingChoiceStoresTheAnswerForTheCurrentQuestion() = runTest {
+        // Arrange.
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val vm = TestViewModel(handle(), questions(), repository)
+
+        // Act.
         vm.selectChoice("B")
-        assertEquals("B", vm.answers.value!!["q1"])
         vm.next()
         vm.selectChoice("A")
-        assertEquals("A", vm.answers.value!!["q2"])
-        assertEquals("B", vm.answers.value!!["q1"])
+
+        // Assert.
+        assertEquals("B", vm.uiState.value.answers["q1"])
+        assertEquals("A", vm.uiState.value.answers["q2"])
     }
 
     @Test
     fun nextAndPreviousRespectBothBounds() = runTest {
+        // Arrange.
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val vm = TestViewModel(handle(), questions(), repository)
+
+        // Act + Assert.
         vm.previous()
-        assertEquals(0, vm.currentIndex.value)
+        assertEquals(0, vm.uiState.value.currentIndex)
         vm.next()
-        assertEquals(1, vm.currentIndex.value)
+        assertEquals(1, vm.uiState.value.currentIndex)
         vm.next()
-        assertEquals(2, vm.currentIndex.value)
+        assertEquals(2, vm.uiState.value.currentIndex)
         vm.next()
-        assertEquals(2, vm.currentIndex.value)
+        assertEquals(2, vm.uiState.value.currentIndex)
         vm.previous()
-        assertEquals(1, vm.currentIndex.value)
+        assertEquals(1, vm.uiState.value.currentIndex)
         vm.setCurrentIndex(-5)
-        assertEquals(0, vm.currentIndex.value)
+        assertEquals(0, vm.uiState.value.currentIndex)
         vm.setCurrentIndex(99)
-        assertEquals(2, vm.currentIndex.value)
+        assertEquals(2, vm.uiState.value.currentIndex)
     }
 
     @Test
     fun toggleFlagAddsThenRemovesTheCurrentQuestion() = runTest {
+        // Arrange.
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val vm = TestViewModel(handle(), questions(), repository)
+
+        // Act + Assert.
         vm.toggleFlag()
-        assertTrue(vm.flags.value!!.contains("q1"))
+        assertTrue(vm.uiState.value.flags.contains("q1"))
         vm.next()
         vm.toggleFlag()
-        assertEquals(setOf("q1", "q2"), vm.flags.value)
+        assertEquals(setOf("q1", "q2"), vm.uiState.value.flags)
         vm.toggleFlag()
-        assertEquals(setOf("q1"), vm.flags.value)
-        assertFalse(vm.flags.value!!.contains("q2"))
+        assertEquals(setOf("q1"), vm.uiState.value.flags)
+        assertFalse(vm.uiState.value.flags.contains("q2"))
     }
 
     @Test
     fun studentResponseIsStoredForStudentResponseQuestions() = runTest {
+        // Arrange.
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val vm = TestViewModel(handle(), listOf(question("sr", QuestionType.STUDENT_RESPONSE)), repository)
+
+        // Act.
         vm.setStudentResponse("2/3")
-        assertEquals("2/3", vm.answers.value!!["sr"])
-        assertEquals("2/3", vm.studentResponse.value)
+
+        // Assert.
+        assertEquals("2/3", vm.uiState.value.answers["sr"])
+        assertEquals("2/3", vm.uiState.value.studentResponse)
     }
 
     @Test
     fun savedStateHandleRestoresIndexAnswersAndFlags() = runTest {
+        // Arrange.
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val state = SavedStateHandle(
             mapOf(
                 "sectionName" to "MATH",
-            "questionCount" to 3,
+                "questionCount" to 3,
                 "timed" to false,
                 "index" to 1,
                 "answer_keys" to arrayListOf("q1", "q2"),
@@ -145,14 +168,20 @@ class TestViewModelTest {
                 "flags" to arrayListOf("q2"),
             )
         )
+
+        // Act.
         val vm = TestViewModel(state, questions(), repository)
-        assertEquals(1, vm.currentIndex.value)
-        assertEquals("B", vm.answers.value!!["q2"])
-        assertEquals(setOf("q2"), vm.flags.value)
+
+        // Assert.
+        assertEquals(1, vm.uiState.value.currentIndex)
+        assertEquals("B", vm.uiState.value.answers["q2"])
+        assertEquals(setOf("q2"), vm.uiState.value.flags)
     }
 
     @Test
     fun timedTestStartsWithTheFullTimeLimit() = runTest {
+        // Arrange.
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val state = SavedStateHandle(
             mapOf(
                 "sectionName" to "MATH",
@@ -160,12 +189,18 @@ class TestViewModelTest {
                 "timed" to true,
             )
         )
+
+        // Act.
         val vm = TestViewModel(state, questions(), repository)
-        assertEquals(3 * PracticeFilter.SECONDS_PER_MATH_QUESTION, vm.remainingSeconds.value)
+
+        // Assert.
+        assertEquals(3 * PracticeFilter.SECONDS_PER_MATH_QUESTION, vm.uiState.value.remainingSeconds)
     }
 
     @Test
     fun remainingSecondsAreRestoredFromSavedStateHandle() = runTest {
+        // Arrange.
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val state = SavedStateHandle(
             mapOf(
                 "sectionName" to "MATH",
@@ -174,30 +209,47 @@ class TestViewModelTest {
                 TestViewModel.KEY_REMAINING_SECONDS to 42,
             )
         )
+
+        // Act.
         val vm = TestViewModel(state, questions(), repository)
-        assertEquals(42, vm.remainingSeconds.value)
+
+        // Assert.
+        assertEquals(42, vm.uiState.value.remainingSeconds)
     }
 
     @Test
     fun onTimerTickUpdatesRemainingSecondsInSavedStateHandle() = runTest {
+        // Arrange.
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val state = handle()
         val vm = TestViewModel(state, questions(), repository)
+
+        // Act.
         vm.onTimerTick(17)
-        assertEquals(17, vm.remainingSeconds.value)
+
+        // Assert.
+        assertEquals(17, vm.uiState.value.remainingSeconds)
         assertEquals(17, state.get<Int>(TestViewModel.KEY_REMAINING_SECONDS))
     }
 
     @Test
     fun finishSavesTheAttemptAndEmitsTheSavedId() = runTest {
+        // Arrange.
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val questions = questions()
         val vm = TestViewModel(handle(), questions, repository)
         vm.selectChoice("A")
         vm.next()
         vm.toggleFlag()
+        val pending = async { vm.events.first() }
+
+        // Act.
         vm.finish()
         advanceUntilIdle()
 
-        assertEquals(99L, vm.navigateToResult.value!!.peekContent())
+        // Assert.
+        val event = pending.await() as TestEvent.NavigateToResult
+        assertEquals(99L, event.attemptId)
         assertEquals(questions, repository.savedQuestions)
         assertEquals(setOf("q2"), repository.savedFlags)
         assertEquals("A", repository.savedAnswers["q1"])

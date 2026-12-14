@@ -39,6 +39,7 @@
     <string name="home_greeting_afternoon">Good afternoon, %1$s</string>
     <string name="home_greeting_evening">Good evening, %1$s</string>
     <string name="home_greeting_default">Hello, %1$s</string>
+    <string name="home_student_fallback">Student</string>
     <string name="home_stat_questions">Questions</string>
     <string name="home_stat_reading_writing">Reading and Writing</string>
     <string name="home_stat_math">Math</string>
@@ -188,6 +189,12 @@
     <string name="common_cancel">Cancel</string>
     <string name="common_ok">OK</string>
     <string name="common_delete">Delete</string>
+    <string name="common_undo">Undo</string>
+    <string name="common_leave">Leave</string>
+    <string name="common_stay">Stay</string>
+    <string name="common_show_more">Show more</string>
+    <string name="common_show_less">Show less</string>
+    <string name="common_more_options">More options</string>
     <string name="common_loading">Loading</string>
     <string name="common_retry">Retry</string>
     <string name="common_share_chooser">Share</string>
